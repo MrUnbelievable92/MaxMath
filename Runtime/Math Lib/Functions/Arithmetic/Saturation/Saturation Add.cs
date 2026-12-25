@@ -273,7 +273,7 @@ namespace MaxMath
         [MethodImpl(MethodImplOptions.AggressiveInlining)]
         public static UInt128 addsaturated(UInt128 x, UInt128 y)
         {
-            if (constexpr.IS_TRUE(x <= UInt128.MaxValue / 2 && y <= UInt128.MaxValue / 2))
+            if (constexpr.IS_TRUE(x <= MaxMath.UInt128.MaxValue / 2 && y <= MaxMath.UInt128.MaxValue / 2))
             {
                 return x + y;
             }
@@ -1142,7 +1142,7 @@ namespace MaxMath
         [MethodImpl(MethodImplOptions.AggressiveInlining)]
         public static quadruple addsaturated(quadruple x, quadruple y)
         {
-            return clamp(x + y, quadruple.MinValue, quadruple.MaxValue);
+            return clamp(x + y, MaxMath.quadruple.MinValue, MaxMath.quadruple.MaxValue);
         }
     }
 }

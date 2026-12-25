@@ -916,7 +916,7 @@ namespace MaxMath
 
             if (promises.Promises(Promise.Unsafe0) || constexpr.IS_TRUE(ispow2(n)))
             {
-                if (promises.Promises(Promise.NoOverflow) || constexpr.IS_TRUE(x <= UInt128.MaxValue - b))
+                if (promises.Promises(Promise.NoOverflow) || constexpr.IS_TRUE(x <= MaxMath.UInt128.MaxValue - b))
                 {
                     result = (x + b) & (0 - n);  
                 }
@@ -934,7 +934,7 @@ namespace MaxMath
                 result = result >= n - b ? x + (n - result) : x - result;
             }
             
-            if (constexpr.IS_TRUE(x <= UInt128.MaxValue - b))
+            if (constexpr.IS_TRUE(x <= MaxMath.UInt128.MaxValue - b))
             {
                 //constexpr.ASSUME(result % n == 0);
                 constexpr.ASSUME(x < b || result >= x - b);
@@ -959,7 +959,7 @@ namespace MaxMath
             
             UInt128 c = n - b;
             bool noOverflow = (UInt128)x - ((UInt128)1 << 127) >= b
-                           && (UInt128)Int128.MaxValue - (UInt128)x >= c;
+                           && (UInt128)MaxMath.Int128.MaxValue - (UInt128)x >= c;
 
             if (constexpr.IS_TRUE(noOverflow))
             {
@@ -968,7 +968,7 @@ namespace MaxMath
                     //constexpr.ASSUME(result % (Int128)n == 0);
                     constexpr.ASSUME(((UInt128)result & (n - 1)) == 0);
                 }
-                else if (constexpr.IS_TRUE(n <= (UInt128)Int128.MaxValue))
+                else if (constexpr.IS_TRUE(n <= (UInt128)MaxMath.Int128.MaxValue))
                 {
                     //constexpr.ASSUME(result % (Int128)n == 0);
                 }

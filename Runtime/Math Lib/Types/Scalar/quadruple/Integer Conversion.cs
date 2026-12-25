@@ -295,20 +295,20 @@ namespace MaxMath
         [MethodImpl(MethodImplOptions.AggressiveInlining)]
         internal static UInt128 BASE_cvtf128i128(quadruple.ConstChecked x, bool signed, bool trunc, bool evenOnTie = true)
         {
-            UInt128 IMPLICIT_ONE = (UInt128)1ul << quadruple.MANTISSA_BITS;
-            UInt128 MANTISSA_MASK = bitmask128((ulong)quadruple.MANTISSA_BITS);
-            ulong EXP = (uint)abs(quadruple.EXPONENT_BIAS) + quadruple.MANTISSA_BITS;
+            UInt128 IMPLICIT_ONE = (UInt128)1ul << MaxMath.quadruple.MANTISSA_BITS;
+            UInt128 MANTISSA_MASK = bitmask128((ulong)MaxMath.quadruple.MANTISSA_BITS);
+            ulong EXP = (uint)abs(MaxMath.quadruple.EXPONENT_BIAS) + MaxMath.quadruple.MANTISSA_BITS;
 
             UInt128 __x = asuint128(x);
 
             ulong biasedExponent;
             if (x.Promise.Positive || (!signed && x.Promise.NonZero) || (x.Promise.NoSignedZero && x.Promise.ZeroOrGreater) || constexpr.IS_TRUE(__x < (UInt128)1ul << 127))
             {
-                biasedExponent = __x.hi64 >> quadruple.MANTISSA_BITS_HI64;
+                biasedExponent = __x.hi64 >> MaxMath.quadruple.MANTISSA_BITS_HI64;
             }
             else
             {
-                biasedExponent = (__x.hi64 << 1) >> (quadruple.MANTISSA_BITS_HI64 + 1);
+                biasedExponent = (__x.hi64 << 1) >> (MaxMath.quadruple.MANTISSA_BITS_HI64 + 1);
             }
 
             UInt128 mantissa = IMPLICIT_ONE | (__x & MANTISSA_MASK);
@@ -331,7 +331,7 @@ namespace MaxMath
 
             result >>= (int)(shift_mnt >= 128 ? 127 : shift_mnt);
 
-            return (UInt128)negateif((Int128)result, signed && quadruple.IsNegative(x));
+            return (UInt128)negateif((Int128)result, signed && MaxMath.quadruple.IsNegative(x));
         }
     }
 }

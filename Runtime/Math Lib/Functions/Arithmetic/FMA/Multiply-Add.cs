@@ -411,7 +411,7 @@ namespace MaxMath
         [MethodImpl(MethodImplOptions.AggressiveInlining)]
         public static quadruple mad(quadruple a, quadruple b, quadruple c)
         {
-            return quadruple.fmadd(a, b, c);
+            return MaxMath.quadruple.fmadd(a, b, c);
         }
     }
 }

@@ -14,7 +14,7 @@ namespace MaxMath
         public static UInt128 square(UInt128 x)
         {
             ulong hiSum = (x.lo64 * x.hi64) << 1;
-            UInt128 product = UInt128.umul128(x.lo64, x.lo64);
+            UInt128 product = MaxMath.UInt128.umul128(x.lo64, x.lo64);
             UInt128 result = new UInt128(product.lo64, product.hi64 + hiSum);
 
             //constexpr.ASSUME(result == x * x);
@@ -575,13 +575,13 @@ namespace MaxMath
         [MethodImpl(MethodImplOptions.AggressiveInlining)]
         public static quadruple square(quadruple x)
         {
-            return quadruple.Square(x);
+            return MaxMath.quadruple.Square(x);
         }
 
         [MethodImpl(MethodImplOptions.AggressiveInlining)]
         internal static quadruple.ConstChecked square(quadruple.ConstChecked x)
         {
-            return quadruple.Square(x);
+            return MaxMath.quadruple.Square(x);
         }
     }
 }

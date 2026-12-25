@@ -1396,18 +1396,18 @@ namespace MaxMath
 			const int DROP_BITS  = 3;
 			const int TARGET_EXP = -2;
 
-			const ulong EXP_FIELD_MASK_HI = ((1UL << quadruple.EXPONENT_BITS) - 1) << quadruple.MANTISSA_BITS_HI64;
-			const ulong DROP_MASK_HI      = EXP_FIELD_MASK_HI & ~((1UL << (quadruple.MANTISSA_BITS_HI64 + DROP_BITS)) - 1);
+			const ulong EXP_FIELD_MASK_HI = ((1UL << MaxMath.quadruple.EXPONENT_BITS) - 1) << MaxMath.quadruple.MANTISSA_BITS_HI64;
+			const ulong DROP_MASK_HI      = EXP_FIELD_MASK_HI & ~((1UL << (MaxMath.quadruple.MANTISSA_BITS_HI64 + DROP_BITS)) - 1);
 
-			const long  C1_FIELD      = 2L * -quadruple.EXPONENT_BIAS + TARGET_EXP;
+			const long  C1_FIELD      = 2L * -MaxMath.quadruple.EXPONENT_BIAS + TARGET_EXP;
 			const long  C2_FIELD      = -TARGET_EXP;
-			const ulong C1_POSITIONED = (ulong)C1_FIELD << quadruple.MANTISSA_BITS_HI64;
-			const ulong C2_POSITIONED = (ulong)C2_FIELD << quadruple.MANTISSA_BITS_HI64;
+			const ulong C1_POSITIONED = (ulong)C1_FIELD << MaxMath.quadruple.MANTISSA_BITS_HI64;
+			const ulong C2_POSITIONED = (ulong)C2_FIELD << MaxMath.quadruple.MANTISSA_BITS_HI64;
 			
 			quadruple.ConstChecked __x = x;
 			quadruple.ConstChecked __y = y;
-			if (isinf(x) | isinf(y)) return quadruple.PositiveInfinity;
-			if (isnan(x) | isnan(y)) return quadruple.NaN;
+			if (isinf(x) | isinf(y)) return MaxMath.quadruple.PositiveInfinity;
+			if (isnan(x) | isnan(y)) return MaxMath.quadruple.NaN;
 			__x.Promise.MakeFiniteNotNaN();
 			__y.Promise.MakeFiniteNotNaN();
 
@@ -1425,12 +1425,12 @@ namespace MaxMath
 			quadruple scalePre  = asquadruple(new UInt128(0, scalePreHi));
 			quadruple scalePost = asquadruple(new UInt128(0, scalePostHi));
 
-			min = quadruple.MultiplyByPowerOfTwo(min, pow2: scalePre);
-			max = quadruple.MultiplyByPowerOfTwo(max, pow2: scalePre);
+			min = MaxMath.quadruple.MultiplyByPowerOfTwo(min, pow2: scalePre);
+			max = MaxMath.quadruple.MultiplyByPowerOfTwo(max, pow2: scalePre);
 			
-			quadruple.ConstChecked r = sqrt(quadruple.fmadd(max, max, min * min));
+			quadruple.ConstChecked r = sqrt(MaxMath.quadruple.fmadd(max, max, min * min));
 
-			return quadruple.MultiplyByPowerOfTwo(r, pow2: scalePost);
+			return MaxMath.quadruple.MultiplyByPowerOfTwo(r, pow2: scalePost);
 		}
 
 
@@ -1888,7 +1888,7 @@ namespace MaxMath
 			}
 			else
 			{
-				return intsqrt(UInt128.umul128(x, x) + UInt128.umul128(y, y));
+				return intsqrt(MaxMath.UInt128.umul128(x, x) + MaxMath.UInt128.umul128(y, y));
 			}
 		}
 
@@ -1964,7 +1964,7 @@ namespace MaxMath
 			}
 			else
 			{
-				return intsqrt((UInt128)(UInt128.imul128(x, x) + UInt128.imul128(y, y)));
+				return intsqrt((UInt128)(MaxMath.UInt128.imul128(x, x) + MaxMath.UInt128.imul128(y, y)));
 			}
 		}
 

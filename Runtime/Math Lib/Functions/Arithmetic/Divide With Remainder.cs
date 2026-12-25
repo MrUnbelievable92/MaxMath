@@ -55,8 +55,8 @@ namespace MaxMath
             {
 Assert.AreNotEqual(0u, divisor);
 
-                remainder = UInt128.__const.urem(dividend, divisor);
-                return UInt128.__const.udiv(dividend, divisor);
+                remainder = MaxMath.UInt128.__const.urem(dividend, divisor);
+                return MaxMath.UInt128.__const.udiv(dividend, divisor);
             }
 
             return asm128.__udivrem128x64(dividend, divisor, out remainder);
@@ -70,8 +70,8 @@ Assert.AreNotEqual(0u, divisor);
             {
 Assert.AreNotEqual(0u, divisor);
 
-                remainder = UInt128.__const.urem(dividend, divisor);
-                return UInt128.__const.udiv(dividend, divisor);
+                remainder = MaxMath.UInt128.__const.urem(dividend, divisor);
+                return MaxMath.UInt128.__const.udiv(dividend, divisor);
             }
 
             return asm128.__udivrem128x128(dividend, divisor, out remainder);
@@ -143,8 +143,8 @@ Assert.AreNotEqual(0u, divisor);
             {
 Assert.AreNotEqual(0u, divisor);
 
-                remainder = UInt128.__const.irem(dividend, divisor);
-                return UInt128.__const.idiv(dividend, divisor);
+                remainder = MaxMath.UInt128.__const.irem(dividend, divisor);
+                return MaxMath.UInt128.__const.idiv(dividend, divisor);
             }
 
             ulong absDivisor = constexpr.IS_TRUE(divisor >= 0) ? (ulong)divisor : (ulong)abs(divisor);
@@ -163,8 +163,8 @@ Assert.AreNotEqual(0u, divisor);
             {
 Assert.AreNotEqual(0u, divisor);
 
-                remainder = UInt128.__const.irem(dividend, divisor);
-                return UInt128.__const.idiv(dividend, divisor);
+                remainder = MaxMath.UInt128.__const.irem(dividend, divisor);
+                return MaxMath.UInt128.__const.idiv(dividend, divisor);
             }
 
             if (constexpr.IS_TRUE(isinrange(divisor, long.MinValue, long.MaxValue)))

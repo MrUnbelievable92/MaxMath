@@ -146,13 +146,13 @@ namespace MaxMath
         {
             quadruple t2 = 2 * t;
             quadruple t3 = 3 * t;
-            t *= quadruple.fnmadd(t, t2, t3);
+            t *= MaxMath.quadruple.fnmadd(t, t2, t3);
 
-            return quadruple.fmadd(t,
-                                   to,
-                                   quadruple.fnmadd(t,
-                                                    from,
-                                                    from));
+            return MaxMath.quadruple.fmadd(t,
+                                           to,
+                                           MaxMath.quadruple.fnmadd(t,
+                                                                    from,
+                                                                    from));
         }
     }
 }

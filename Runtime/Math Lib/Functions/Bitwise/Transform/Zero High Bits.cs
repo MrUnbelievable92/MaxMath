@@ -361,7 +361,7 @@ namespace MaxMath
         [MethodImpl(MethodImplOptions.AggressiveInlining)]
         public static UInt128 bits_zerohigh(UInt128 x, int startIndex)
         {
-            UInt128 result = andnot(x, UInt128.MaxValue << startIndex);
+            UInt128 result = andnot(x, MaxMath.UInt128.MaxValue << startIndex);
             
             if (constexpr.IS_TRUE(startIndex <= 127))
             {

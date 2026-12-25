@@ -486,7 +486,7 @@ namespace MaxMath
         [MethodImpl(MethodImplOptions.AggressiveInlining)]
         public static UInt128 nextsmaller(UInt128 x)
         {
-            return x - tobyte(x != UInt128.MinValue);
+            return x - tobyte(x != MaxMath.UInt128.MinValue);
         }
 
 
@@ -1929,14 +1929,14 @@ namespace MaxMath
             }
             else
             {
-                Int128 isNotZero = (Int128)UInt128.blendmask((__x.hi64 != 1ul << 63) & __x.IsNotZero);
+                Int128 isNotZero = (Int128)MaxMath.UInt128.blendmask((__x.hi64 != 1ul << 63) & __x.IsNotZero);
                 summand = 1 | (sign128 & isNotZero);
                 __x |= andnot(new Int128(0x0000_0000_0000_0002, 0x8000_0000_0000_0000), isNotZero);
             }
 
             if (!promises.Promises(Promise.Unsafe0))
             {
-                Int128 notNanInf = (Int128)UInt128.blendmask(((UInt128)__x & quadruple.SIGNALING_EXPONENT) != quadruple.SIGNALING_EXPONENT);
+                Int128 notNanInf = (Int128)MaxMath.UInt128.blendmask(((UInt128)__x & MaxMath.quadruple.SIGNALING_EXPONENT) != MaxMath.quadruple.SIGNALING_EXPONENT);
                 summand &= notNanInf;
             }
 

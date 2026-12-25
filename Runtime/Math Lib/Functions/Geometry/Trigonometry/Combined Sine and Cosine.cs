@@ -335,21 +335,21 @@ namespace MaxMath
                 }
                 z = square(x);
 
-                s = quadruple.fmadd(x, z * quadruple.fmadd(
-                                           quadruple.fmadd(
-                                           quadruple.fmadd(
-                                           quadruple.fmadd(
-                                           quadruple.fmadd(
-                                           quadruple.fmadd(
-                                           quadruple.fmadd(SIN8, z, SIN7), z, SIN6), z, SIN5), z, SIN4), z, SIN3), z, SIN2), z, SIN1), x);
-                c =  quadruple.fmadd(
-                     quadruple.fmadd(
-                     quadruple.fmadd(
-                     quadruple.fmadd(
-                     quadruple.fmadd(
-                     quadruple.fmadd(
-                     quadruple.fmadd(
-                     quadruple.fmadd(COS8, z, COS7), z, COS6), z, COS5), z, COS4), z, COS3), z, COS2), z, COS1), z, 1);
+                s = MaxMath.quadruple.fmadd(x, z * MaxMath.quadruple.fmadd(
+                                                   MaxMath.quadruple.fmadd(
+                                                   MaxMath.quadruple.fmadd(
+                                                   MaxMath.quadruple.fmadd(
+                                                   MaxMath.quadruple.fmadd(
+                                                   MaxMath.quadruple.fmadd(
+                                                   MaxMath.quadruple.fmadd(SIN8, z, SIN7), z, SIN6), z, SIN5), z, SIN4), z, SIN3), z, SIN2), z, SIN1), x);
+                c =  MaxMath.quadruple.fmadd(
+                     MaxMath.quadruple.fmadd(
+                     MaxMath.quadruple.fmadd(
+                     MaxMath.quadruple.fmadd(
+                     MaxMath.quadruple.fmadd(
+                     MaxMath.quadruple.fmadd(
+                     MaxMath.quadruple.fmadd(
+                     MaxMath.quadruple.fmadd(COS8, z, COS7), z, COS6), z, COS5), z, COS4), z, COS3), z, COS2), z, COS1), z, 1);
             }
             else
             {
@@ -374,8 +374,8 @@ namespace MaxMath
                 }
         	    
                 z = square(l);
-                sin_l = l * quadruple.fmadd(quadruple.fmadd(quadruple.fmadd(quadruple.fmadd(quadruple.fmadd(SSIN5, z, SSIN4), z, SSIN3), z, SSIN2), z, SSIN1), z, 1);
-                cos_l_m1 = z * quadruple.fmadd(quadruple.fmadd(quadruple.fmadd(quadruple.fmadd(SCOS5, z, SCOS4), z, SCOS3), z, SCOS2), z, SCOS1);
+                sin_l = l * MaxMath.quadruple.fmadd(MaxMath.quadruple.fmadd(MaxMath.quadruple.fmadd(MaxMath.quadruple.fmadd(MaxMath.quadruple.fmadd(SSIN5, z, SSIN4), z, SSIN3), z, SSIN2), z, SSIN1), z, 1);
+                cos_l_m1 = z * MaxMath.quadruple.fmadd(MaxMath.quadruple.fmadd(MaxMath.quadruple.fmadd(MaxMath.quadruple.fmadd(SCOS5, z, SCOS4), z, SCOS3), z, SCOS2), z, SCOS1);
 
                 switch (index)
         	    {
@@ -386,13 +386,13 @@ namespace MaxMath
 
                 z = LUT.QUADRUPLE.sincos((int)index + 2)
         	      + (LUT.QUADRUPLE.sincos((int)index + 3)
-                   + quadruple.fmadd(sin_l, LUT.QUADRUPLE.sincos((int)index), LUT.QUADRUPLE.sincos((int)index + 2) * cos_l_m1));
+                   + MaxMath.quadruple.fmadd(sin_l, LUT.QUADRUPLE.sincos((int)index), LUT.QUADRUPLE.sincos((int)index + 2) * cos_l_m1));
                 
                 s = negateif(z, ix < 0);
 
                 c = LUT.QUADRUPLE.sincos((int)index)
 	              + (LUT.QUADRUPLE.sincos((int)index + 1)
-		           - quadruple.fmsub(LUT.QUADRUPLE.sincos((int)index + 2), sin_l, LUT.QUADRUPLE.sincos((int)index) * cos_l_m1));
+		           - MaxMath.quadruple.fmsub(LUT.QUADRUPLE.sincos((int)index + 2), sin_l, LUT.QUADRUPLE.sincos((int)index) * cos_l_m1));
             }
         }
         

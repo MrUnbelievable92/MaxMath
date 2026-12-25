@@ -435,18 +435,7 @@ namespace MaxMath
         {
             if (constexpr.IS_TRUE(numBits <= 16 && index < 16))
             {
-                try
-                {
                 constexpr.ASSUME(result == (ushort)((((1u << numBits) - 1) << index) | (0u - math.touint(numBits == 16))));
-
-                }
-                catch (System.Exception)
-                {
-                    UnityEngine.Debug.Log(result);
-                    UnityEngine.Debug.Log(numBits);
-                    UnityEngine.Debug.Log(index);
-                    throw;
-                }
                 constexpr.ASSUME((numBits == 16) == (result == 0xFFFF));
                 constexpr.ASSUME((numBits == 0) == (result == 0));
                 constexpr.ASSUME((numBits == 16) | ((result & (ushort)((1u << index) - 1)) == 0));
@@ -571,7 +560,7 @@ namespace MaxMath
             if (constexpr.IS_TRUE(numBits <= 128 && index < 128))
             {
                 constexpr.ASSUME((numBits == 0) == (result == 0));
-                constexpr.ASSUME((numBits == 128) == (result == UInt128.MaxValue));
+                constexpr.ASSUME((numBits == 128) == (result == MaxMath.UInt128.MaxValue));
                 constexpr.ASSUME((numBits == 128) | ((result & (((UInt128)1 << (int)index) - 1)) == 0));
     
                 if (constexpr.IS_TRUE(index + numBits < 128))
@@ -592,11 +581,11 @@ namespace MaxMath
                 if (constexpr.IS_TRUE(numBits > 0 && index + numBits > 128))
                 {
                     constexpr.ASSUME(math.countbits(result) == 128 - (int)index);
-                    constexpr.ASSUME(result == (UInt128.MaxValue << (int)index));
+                    constexpr.ASSUME(result == (MaxMath.UInt128.MaxValue << (int)index));
                 }
     
                 constexpr.ASSUME((result == 0) == (numBits == 0));
-                constexpr.ASSUME((result == UInt128.MaxValue) == (numBits == 128));
+                constexpr.ASSUME((result == MaxMath.UInt128.MaxValue) == (numBits == 128));
             }
 
             return result;

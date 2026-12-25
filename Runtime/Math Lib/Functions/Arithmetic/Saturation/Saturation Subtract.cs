@@ -1095,7 +1095,7 @@ namespace MaxMath
         [MethodImpl(MethodImplOptions.AggressiveInlining)]
         public static quadruple subsaturated(quadruple x, quadruple y)
         {
-            return clamp(x - y, quadruple.MinValue, quadruple.MaxValue);
+            return clamp(x - y, MaxMath.quadruple.MinValue, MaxMath.quadruple.MaxValue);
         }
     }
 }

@@ -136,15 +136,15 @@ namespace MaxMath
             }
             else
             {
-                k = (int)quadruple.fmadd(8, x, 0.25).Value;
+                k = (int)MaxMath.quadruple.fmadd(8, x, 0.25).Value;
                 u = 0.125 * k;
-                t = (x - u) / quadruple.fmadd(x, u, 1);
+                t = (x - u) / MaxMath.quadruple.fmadd(x, u, 1);
             }
 
             u = square(t);
-            p = quadruple.fmadd(quadruple.fmadd(quadruple.fmadd(quadruple.fmadd(p4, u, p3), u, p2), u, p1), u, p0);
-            q = quadruple.fmadd(quadruple.fmadd(quadruple.fmadd(quadruple.fmadd(u + q4, u, q3), u, q2), u, q1), u, q0);
-            u = quadruple.fmadd(t * u, p / q, t);
+            p = MaxMath.quadruple.fmadd(MaxMath.quadruple.fmadd(MaxMath.quadruple.fmadd(MaxMath.quadruple.fmadd(p4, u, p3), u, p2), u, p1), u, p0);
+            q = MaxMath.quadruple.fmadd(MaxMath.quadruple.fmadd(MaxMath.quadruple.fmadd(MaxMath.quadruple.fmadd(u + q4, u, q3), u, q2), u, q1), u, q0);
+            u = MaxMath.quadruple.fmadd(t * u, p / q, t);
 
             u = LUT.QUADRUPLE.atan(k) + u;
             return new quadruple(u.Value.value.lo64, u.Value.value.hi64 ^ sign);

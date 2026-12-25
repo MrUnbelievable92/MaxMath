@@ -126,14 +126,14 @@ namespace MaxMath
                 }
 
                 z = square(x);
-                return quadruple.fmadd(
-                       quadruple.fmadd(
-                       quadruple.fmadd(
-                       quadruple.fmadd(
-                       quadruple.fmadd(
-                       quadruple.fmadd(
-                       quadruple.fmadd(
-                       quadruple.fmadd(COS8, z, COS7), z, COS6), z, COS5), z, COS4), z, COS3), z, COS2), z, COS1), z, 1);
+                return MaxMath.quadruple.fmadd(
+                       MaxMath.quadruple.fmadd(
+                       MaxMath.quadruple.fmadd(
+                       MaxMath.quadruple.fmadd(
+                       MaxMath.quadruple.fmadd(
+                       MaxMath.quadruple.fmadd(
+                       MaxMath.quadruple.fmadd(
+                       MaxMath.quadruple.fmadd(COS8, z, COS7), z, COS6), z, COS5), z, COS4), z, COS3), z, COS2), z, COS1), z, 1);
             }
             else
             {
@@ -154,12 +154,12 @@ namespace MaxMath
                 l = y - (h - x);
                 z = square(l);
 
-                sin_l = l * quadruple.fmadd(quadruple.fmadd(quadruple.fmadd(quadruple.fmadd(quadruple.fmadd(SSIN5, z, SSIN4), z, SSIN3), z, SSIN2), z, SSIN1), z, 1);
-                cos_l_m1 = z * quadruple.fmadd(quadruple.fmadd(quadruple.fmadd(quadruple.fmadd(SCOS5, z, SCOS4), z, SCOS3), z, SCOS2), z, SCOS1);
+                sin_l = l * MaxMath.quadruple.fmadd(MaxMath.quadruple.fmadd(MaxMath.quadruple.fmadd(MaxMath.quadruple.fmadd(MaxMath.quadruple.fmadd(SSIN5, z, SSIN4), z, SSIN3), z, SSIN2), z, SSIN1), z, 1);
+                cos_l_m1 = z * MaxMath.quadruple.fmadd(MaxMath.quadruple.fmadd(MaxMath.quadruple.fmadd(MaxMath.quadruple.fmadd(SCOS5, z, SCOS4), z, SCOS3), z, SCOS2), z, SCOS1);
 
                 return LUT.QUADRUPLE.sincos((int)index)
 	                 + (LUT.QUADRUPLE.sincos((int)index + 1)
-		              - quadruple.fmsub(LUT.QUADRUPLE.sincos((int)index + 2), sin_l, LUT.QUADRUPLE.sincos((int)index) * cos_l_m1));
+		              - MaxMath.quadruple.fmsub(LUT.QUADRUPLE.sincos((int)index + 2), sin_l, LUT.QUADRUPLE.sincos((int)index) * cos_l_m1));
             }
         }
         

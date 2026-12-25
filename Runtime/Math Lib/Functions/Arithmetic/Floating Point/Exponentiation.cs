@@ -867,7 +867,7 @@ namespace MaxMath
                             | (iy > 0x7FFF_0000)
                             | isnan(y)))
             {
-                return quadruple.NaN;
+                return MaxMath.quadruple.NaN;
             }
 
             yisint = 0;
@@ -900,7 +900,7 @@ namespace MaxMath
 	            {
 	                if (((ix - 0x3FFF_0000) | (uint)x.value.hi64 | x.value.lo64) == 0)
                     {
-                        return quadruple.NaN;
+                        return MaxMath.quadruple.NaN;
                     }
 	                else if (ix >= 0x3FFF_0000)
                     {
@@ -943,7 +943,7 @@ namespace MaxMath
 	                {
 	                    if (((ix - 0x3FFF_0000) | (uint)yisint) == 0)
 	            	    {
-	            	        z = quadruple.NaN;
+	            	        z = MaxMath.quadruple.NaN;
 	            	    }
 	                    else if (yisint == 1)
                         {
@@ -956,7 +956,7 @@ namespace MaxMath
 
             if (((((uint)hx >> 31) - 1) | (uint)yisint) == 0)
             {
-                return quadruple.NaN;
+                return MaxMath.quadruple.NaN;
             }
               
             bool negate = ((((uint)hx >> 31) - 1) | ((uint)yisint - 1)) == 0;
@@ -1028,31 +1028,31 @@ namespace MaxMath
             t_h = ax + bp;
             t_h = new quadruple(t_h.Value.value.lo64 & 0xF800_0000_0000_0000, t_h.Value.value.hi64);
             t_l = ax - (t_h - bp);
-            s_l = v * quadruple.fnmadd(s_h, t_l, quadruple.fnmadd(s_h, t_h, u));
+            s_l = v * MaxMath.quadruple.fnmadd(s_h, t_l, MaxMath.quadruple.fnmadd(s_h, t_h, u));
             s2 = square(s);
-            u = quadruple.fmadd(quadruple.fmadd(quadruple.fmadd(quadruple.fmadd(LN_4, s2, LN_3), s2, LN_2), s2, LN_1), s2, LN_0);
-            v = quadruple.fmadd(quadruple.fmadd(quadruple.fmadd(quadruple.fmadd(LD_4 + s2, s2, LD_3), s2, LD_2), s2, LD_1), s2, LD_0);
+            u = MaxMath.quadruple.fmadd(MaxMath.quadruple.fmadd(MaxMath.quadruple.fmadd(MaxMath.quadruple.fmadd(LN_4, s2, LN_3), s2, LN_2), s2, LN_1), s2, LN_0);
+            v = MaxMath.quadruple.fmadd(MaxMath.quadruple.fmadd(MaxMath.quadruple.fmadd(MaxMath.quadruple.fmadd(LD_4 + s2, s2, LD_3), s2, LD_2), s2, LD_1), s2, LD_0);
             r = square(s2) * u / v;
-            r = quadruple.fmadd(s_l, s_h + s, r);
-            t_h = r + quadruple.fmadd(s_h, s_h, 3.0);
+            r = MaxMath.quadruple.fmadd(s_l, s_h + s, r);
+            t_h = r + MaxMath.quadruple.fmadd(s_h, s_h, 3.0);
             t_h = new quadruple(t_h.Value.value.lo64 & 0xF800_0000_0000_0000, t_h.Value.value.hi64);
-            t_l = r - quadruple.fnmadd(s_h, s_h, t_h - 3.0);
-            v = quadruple.fmadd(t_l, s, s_l * t_h);
-            p_h = quadruple.fmadd(s_h, t_h, v);
+            t_l = r - MaxMath.quadruple.fnmadd(s_h, s_h, t_h - 3.0);
+            v = MaxMath.quadruple.fmadd(t_l, s, s_l * t_h);
+            p_h = MaxMath.quadruple.fmadd(s_h, t_h, v);
             p_h = new quadruple(p_h.Value.value.lo64 & 0xF800_0000_0000_0000, p_h.Value.value.hi64);
-            p_l = v - quadruple.fnmadd(s_h, t_h, p_h);
-            z_l = quadruple.fmadd(p_l, cp, cp_l * p_h);
+            p_l = v - MaxMath.quadruple.fnmadd(s_h, t_h, p_h);
+            z_l = MaxMath.quadruple.fmadd(p_l, cp, cp_l * p_h);
             if (k != 0)
             {
                 z_l += new quadruple(0xA2EB_7449_3CF9_A8E9, 0x3FC9_E7E8_02C4_8281);
             }
             t = n;
-            t3 = quadruple.fmadd(cp_h, p_h, z_l);
+            t3 = MaxMath.quadruple.fmadd(cp_h, p_h, z_l);
             if (k == 0)
             {
                 t1 = t3 + t;
                 t1 = new quadruple(t1.Value.value.lo64 & 0xF800_0000_0000_0000, t1.Value.value.hi64);
-                t2 = z_l - quadruple.fnmadd(cp_h, p_h, t1 - t);
+                t2 = z_l - MaxMath.quadruple.fnmadd(cp_h, p_h, t1 - t);
             }
             else
             {
@@ -1060,7 +1060,7 @@ namespace MaxMath
 
                 t1 = t3 + dp_h + t;
                 t1 = new quadruple(t1.Value.value.lo64 & 0xF800_0000_0000_0000, t1.Value.value.hi64);
-                t2 = z_l - quadruple.fnmadd(cp_h, p_h, t1 - t - dp_h);
+                t2 = z_l - MaxMath.quadruple.fnmadd(cp_h, p_h, t1 - t - dp_h);
             }
 
             quadruple.ConstChecked __y = y;
@@ -1068,8 +1068,8 @@ namespace MaxMath
             __y.Promise.NonZero = true;
 
             y1 = new quadruple(__y.Value.value.lo64 & 0xF800_0000_0000_0000, __y.Value.value.hi64);
-            p_l = quadruple.fmadd(__y - y1, t1, y * t2);
-            z = quadruple.fmadd(y1, t1, p_l);
+            p_l = MaxMath.quadruple.fmadd(__y - y1, t1, y * t2);
+            z = MaxMath.quadruple.fmadd(y1, t1, p_l);
             j = (int)(z.Value.value.hi64 >> 32);
             if (j >= 0x400D_0000)
             {
@@ -1079,7 +1079,7 @@ namespace MaxMath
 	            }
                 else
 	            {
-	                if (p_l + ovt > quadruple.fnmadd(y1, t1, z))
+	                if (p_l + ovt > MaxMath.quadruple.fnmadd(y1, t1, z))
                     {
                         return negateif(hugeQuadruple * hugeQuadruple, negate);
                     }
@@ -1093,7 +1093,7 @@ namespace MaxMath
 	            }
                 else
 	            {
-	                if (p_l <= quadruple.fnmadd(y1, t1, z))
+	                if (p_l <= MaxMath.quadruple.fnmadd(y1, t1, z))
                     {
 	                    return negateif(tinyQuadruple * tinyQuadruple, negate);
                     }
@@ -1104,7 +1104,7 @@ namespace MaxMath
             {
                 n = (int)floor(z + 0.5);
                 t.Value = n;
-                p_h = quadruple.fmsub(y1, t1, t);
+                p_h = MaxMath.quadruple.fmsub(y1, t1, t);
                 t = p_l + p_h;
                 t = new quadruple(t.Value.value.lo64 & 0xF800_0000_0000_0000, t.Value.value.hi64);
                 t3 = t - p_h;
@@ -1112,18 +1112,18 @@ namespace MaxMath
             else
             {
                 n = 0;
-                t = quadruple.fmadd(y1, t1, p_l);
+                t = MaxMath.quadruple.fmadd(y1, t1, p_l);
                 t = new quadruple(t.Value.value.lo64 & 0xF800_0000_0000_0000, t.Value.value.hi64);
-                t3 = quadruple.fnmadd(y1, t1, t);
+                t3 = MaxMath.quadruple.fnmadd(y1, t1, t);
             }
-            v = quadruple.fmadd(p_l - t3, LN2_QUAD, t * lg2_l);
-            z = quadruple.fmadd(t, lg2_h, v);
-            w = v - quadruple.fnmadd(t, lg2_h, z);
+            v = MaxMath.quadruple.fmadd(p_l - t3, LN2_QUAD, t * lg2_l);
+            z = MaxMath.quadruple.fmadd(t, lg2_h, v);
+            w = v - MaxMath.quadruple.fnmadd(t, lg2_h, z);
             t = square(z);
-            u = quadruple.fmadd(quadruple.fmadd(quadruple.fmadd(quadruple.fmadd(PN_4, t, PN_3), t, PN_2), t, PN_1), t, PN_0);
-            v = quadruple.fmadd(quadruple.fmadd(quadruple.fmadd(quadruple.fmadd(z, z, PD_3), t, PD_2), t, PD_1), t, PD_0);
+            u = MaxMath.quadruple.fmadd(MaxMath.quadruple.fmadd(MaxMath.quadruple.fmadd(MaxMath.quadruple.fmadd(PN_4, t, PN_3), t, PN_2), t, PN_1), t, PN_0);
+            v = MaxMath.quadruple.fmadd(MaxMath.quadruple.fmadd(MaxMath.quadruple.fmadd(MaxMath.quadruple.fmadd(z, z, PD_3), t, PD_2), t, PD_1), t, PD_0);
             t1 = z - t * u / v;
-            r = (z * t1) / (t1 - 2) - quadruple.fmadd(z, w, w);
+            r = (z * t1) / (t1 - 2) - MaxMath.quadruple.fmadd(z, w, w);
             z = 1 - (r - z);
             long j2 = (long)z.Value.value.hi64;
             j2 += (long)(uint)n << 48;
@@ -1252,10 +1252,10 @@ namespace MaxMath
                 quadruple x22, n, t, result, xl;
                 quadruple ex2_u, scale_u;
 
-                n = quadruple.fmadd(x, M_1_LN2, THREEp111);
+                n = MaxMath.quadruple.fmadd(x, M_1_LN2, THREEp111);
                 n -= THREEp111;
 
-                x = quadruple.fnmadd(n, M_LN2_0, x);
+                x = MaxMath.quadruple.fnmadd(n, M_LN2_0, x);
 
                 t = x + THREEp103;
                 t -= THREEp103;
@@ -1263,7 +1263,7 @@ namespace MaxMath
                 tval1 = (int)(t * 256);
 
                 x -= LUT.QUADRUPLE.exp(2 * 89 + 2 * tval1);
-                xl = quadruple.fmsub(n, M_LN2_1, LUT.QUADRUPLE.exp(2 * 89 + 2 * tval1 + 1));
+                xl = MaxMath.quadruple.fmsub(n, M_LN2_1, LUT.QUADRUPLE.exp(2 * 89 + 2 * tval1 + 1));
 
                 t = x + THREEp96;
                 t -= THREEp96;
@@ -1288,22 +1288,22 @@ namespace MaxMath
                     __unsafe = tobyte(abs(n) >= 15000);
                 }
 
-                ulong exphi = ex2_u.value.hi64 + ((ulong)(n_i >> __unsafe) << quadruple.MANTISSA_BITS_HI64);
-                ex2_u = asquadruple(new UInt128(ex2_u.value.lo64, bits_select(ex2_u.value.hi64, exphi, bitmask64((ulong)quadruple.EXPONENT_BITS, (ulong)quadruple.MANTISSA_BITS_HI64))));
+                ulong exphi = ex2_u.value.hi64 + ((ulong)(n_i >> __unsafe) << MaxMath.quadruple.MANTISSA_BITS_HI64);
+                ex2_u = asquadruple(new UInt128(ex2_u.value.lo64, bits_select(ex2_u.value.hi64, exphi, bitmask64((ulong)MaxMath.quadruple.EXPONENT_BITS, (ulong)MaxMath.quadruple.MANTISSA_BITS_HI64))));
 
-                x22 = quadruple.fmadd(
-                      quadruple.fmadd(
-                      quadruple.fmadd(
-                      quadruple.fmadd(
-                      quadruple.fmadd(
-                      quadruple.fmadd(x, P6, P5), 
-                                          x, P4), 
-                                          x, P3), 
-                                          x, P2), 
-                                          x, 0.5), 
-                                  square(x), x);
+                x22 = MaxMath.quadruple.fmadd(
+                      MaxMath.quadruple.fmadd(
+                      MaxMath.quadruple.fmadd(
+                      MaxMath.quadruple.fmadd(
+                      MaxMath.quadruple.fmadd(
+                      MaxMath.quadruple.fmadd(x, P6, P5), 
+                                                  x, P4), 
+                                                  x, P3), 
+                                                  x, P2), 
+                                                  x, 0.5), 
+                                          square(x), x);
 
-                result = quadruple.fmadd(x22, ex2_u, ex2_u);
+                result = MaxMath.quadruple.fmadd(x22, ex2_u, ex2_u);
 
                 if (__unsafe == 0)
                 {
@@ -1312,20 +1312,20 @@ namespace MaxMath
                 else
 	            {
                     scale_u = 1;
-                    exphi = scale_u.value.hi64 + ((ulong)(n_i - (n_i >> __unsafe)) << quadruple.MANTISSA_BITS_HI64);
-                    scale_u = asquadruple(new UInt128(0, bits_select(scale_u.value.hi64, exphi, bitmask64((ulong)quadruple.EXPONENT_BITS, (ulong)quadruple.MANTISSA_BITS_HI64))));
+                    exphi = scale_u.value.hi64 + ((ulong)(n_i - (n_i >> __unsafe)) << MaxMath.quadruple.MANTISSA_BITS_HI64);
+                    scale_u = asquadruple(new UInt128(0, bits_select(scale_u.value.hi64, exphi, bitmask64((ulong)MaxMath.quadruple.EXPONENT_BITS, (ulong)MaxMath.quadruple.MANTISSA_BITS_HI64))));
 	                
-                    return quadruple.MultiplyByPowerOfTwo(result, pow2: scale_u);
+                    return MaxMath.quadruple.MultiplyByPowerOfTwo(result, pow2: scale_u);
 	            }
             }
             else 
             {
-                return select(select(quadruple.PositiveInfinity, 
+                return select(select(MaxMath.quadruple.PositiveInfinity, 
                                      x, 
                                      isnan(x)), 
                               select(TINY * TINY, 
                                      0, 
-                                     x.Value == quadruple.NegativeInfinity.value), 
+                                     x.Value == MaxMath.quadruple.NegativeInfinity.value), 
                               x < himark);
             }
         }
@@ -1451,7 +1451,7 @@ namespace MaxMath
             {
                 return isnan(x) 
                      ? x 
-                     : copysign(quadruple.PositiveInfinity, x);
+                     : copysign(MaxMath.quadruple.PositiveInfinity, x);
             }
         }
 

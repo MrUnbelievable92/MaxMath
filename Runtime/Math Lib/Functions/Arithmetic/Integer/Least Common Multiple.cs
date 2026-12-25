@@ -612,8 +612,8 @@ namespace MaxMath
                 result = (x / gcd(x, y, nonZero)) * y;
             }
             
-            if (constexpr.IS_TRUE(x <= UInt128.MaxValue >> (128 / 2))
-             && constexpr.IS_TRUE(y <= UInt128.MaxValue >> (128 / 2)))
+            if (constexpr.IS_TRUE(x <= MaxMath.UInt128.MaxValue >> (128 / 2))
+             && constexpr.IS_TRUE(y <= MaxMath.UInt128.MaxValue >> (128 / 2)))
             {
                 //constexpr.ASSUME(x == 0 || result % x == 0;
                 //constexpr.ASSUME(y == 0 || result % y == 0;
@@ -646,8 +646,8 @@ namespace MaxMath
                 result = (absX / gcd(absX, absY, nonZero)) * absY;
             }
             
-            if (constexpr.IS_TRUE((UInt128)abs(x) <= UInt128.MaxValue >> (128 / 2))
-             && constexpr.IS_TRUE((UInt128)abs(y) <= UInt128.MaxValue >> (128 / 2)))
+            if (constexpr.IS_TRUE((UInt128)abs(x) <= MaxMath.UInt128.MaxValue >> (128 / 2))
+             && constexpr.IS_TRUE((UInt128)abs(y) <= MaxMath.UInt128.MaxValue >> (128 / 2)))
             {
                 //constexpr.ASSUME(x == 0 || result % (UInt128)abs(x) == 0;
                 //constexpr.ASSUME(y == 0 || result % (UInt128)abs(y) == 0;

@@ -172,7 +172,7 @@ namespace MaxMath
                 }
                 else
                 {
-                    return quadruple.NaN;
+                    return MaxMath.quadruple.NaN;
                 }
             }
             else if (ix < 0x3FFE_0000)
@@ -184,18 +184,18 @@ namespace MaxMath
                 if (ix < 0x3FFD_E000)
                 {
                     z = square(x);
-                    p = quadruple.fmadd(quadruple.fmadd(quadruple.fmadd(quadruple.fmadd(quadruple.fmadd(quadruple.fmadd(quadruple.fmadd(quadruple.fmadd(quadruple.fmadd(pS9, z, pS8), z, pS7), z, pS6), z, pS5), z, pS4), z, pS3), z, pS2), z, pS1), z, pS0) * z;
-                    q = quadruple.fmadd(quadruple.fmadd(quadruple.fmadd(quadruple.fmadd(quadruple.fmadd(quadruple.fmadd(quadruple.fmadd(quadruple.fmadd(z + qS8, z, qS7), z, qS6), z, qS5), z, qS4), z, qS3), z, qS2), z, qS1), z, qS0);
+                    p = MaxMath.quadruple.fmadd(MaxMath.quadruple.fmadd(MaxMath.quadruple.fmadd(MaxMath.quadruple.fmadd(MaxMath.quadruple.fmadd(MaxMath.quadruple.fmadd(MaxMath.quadruple.fmadd(MaxMath.quadruple.fmadd(MaxMath.quadruple.fmadd(pS9, z, pS8), z, pS7), z, pS6), z, pS5), z, pS4), z, pS3), z, pS2), z, pS1), z, pS0) * z;
+                    q = MaxMath.quadruple.fmadd(MaxMath.quadruple.fmadd(MaxMath.quadruple.fmadd(MaxMath.quadruple.fmadd(MaxMath.quadruple.fmadd(MaxMath.quadruple.fmadd(MaxMath.quadruple.fmadd(MaxMath.quadruple.fmadd(z + qS8, z, qS7), z, qS6), z, qS5), z, qS4), z, qS3), z, qS2), z, qS1), z, qS0);
 
-                    r = quadruple.fmadd(p / q, x, x);
+                    r = MaxMath.quadruple.fmadd(p / q, x, x);
                     z = pio2_hi - (r - pio2_lo);
 
                     return z;
                 }
 
                 t = u - 0.4375;
-                p = quadruple.fmadd(quadruple.fmadd(quadruple.fmadd(quadruple.fmadd(quadruple.fmadd(quadruple.fmadd(quadruple.fmadd(quadruple.fmadd(quadruple.fmadd(quadruple.fmadd(P10, t, P9), t, P8), t, P7), t, P6), t, P5), t, P4), t, P3), t, P2), t, P1), t, P0) * t;
-                q = quadruple.fmadd(quadruple.fmadd(quadruple.fmadd(quadruple.fmadd(quadruple.fmadd(quadruple.fmadd(quadruple.fmadd(quadruple.fmadd(quadruple.fmadd(t + Q9, t, Q8), t, Q7), t, Q6), t, Q5), t, Q4), t, Q3), t, Q2), t, Q1), t, Q0);
+                p = MaxMath.quadruple.fmadd(MaxMath.quadruple.fmadd(MaxMath.quadruple.fmadd(MaxMath.quadruple.fmadd(MaxMath.quadruple.fmadd(MaxMath.quadruple.fmadd(MaxMath.quadruple.fmadd(MaxMath.quadruple.fmadd(MaxMath.quadruple.fmadd(MaxMath.quadruple.fmadd(P10, t, P9), t, P8), t, P7), t, P6), t, P5), t, P4), t, P3), t, P2), t, P1), t, P0) * t;
+                q = MaxMath.quadruple.fmadd(MaxMath.quadruple.fmadd(MaxMath.quadruple.fmadd(MaxMath.quadruple.fmadd(MaxMath.quadruple.fmadd(MaxMath.quadruple.fmadd(MaxMath.quadruple.fmadd(MaxMath.quadruple.fmadd(MaxMath.quadruple.fmadd(t + Q9, t, Q8), t, Q7), t, Q6), t, Q5), t, Q4), t, Q3), t, Q2), t, Q1), t, Q0);
                 r = p / q;
                 
                 return sign != 0 
@@ -205,8 +205,8 @@ namespace MaxMath
             else if (ix < 0x3FFE_4000)
             {
                 t = u - 0.5625;
-                p = quadruple.fmadd(quadruple.fmadd(quadruple.fmadd(quadruple.fmadd(quadruple.fmadd(quadruple.fmadd(quadruple.fmadd(quadruple.fmadd(quadruple.fmadd(quadruple.fmadd(rS10, t, rS9), t, rS8), t, rS7), t, rS6), t, rS5), t, rS4), t, rS3), t, rS2), t, rS1), t, rS0) * t;
-                q = quadruple.fmadd(quadruple.fmadd(quadruple.fmadd(quadruple.fmadd(quadruple.fmadd(quadruple.fmadd(quadruple.fmadd(quadruple.fmadd(quadruple.fmadd(t + sS9, t, sS8), t, sS7), t, sS6), t, sS5), t, sS4), t, sS3), t, sS2), t, sS1), t, sS0);
+                p = MaxMath.quadruple.fmadd(MaxMath.quadruple.fmadd(MaxMath.quadruple.fmadd(MaxMath.quadruple.fmadd(MaxMath.quadruple.fmadd(MaxMath.quadruple.fmadd(MaxMath.quadruple.fmadd(MaxMath.quadruple.fmadd(MaxMath.quadruple.fmadd(MaxMath.quadruple.fmadd(rS10, t, rS9), t, rS8), t, rS7), t, rS6), t, rS5), t, rS4), t, rS3), t, rS2), t, rS1), t, rS0) * t;
+                q = MaxMath.quadruple.fmadd(MaxMath.quadruple.fmadd(MaxMath.quadruple.fmadd(MaxMath.quadruple.fmadd(MaxMath.quadruple.fmadd(MaxMath.quadruple.fmadd(MaxMath.quadruple.fmadd(MaxMath.quadruple.fmadd(MaxMath.quadruple.fmadd(t + sS9, t, sS8), t, sS7), t, sS6), t, sS5), t, sS4), t, sS3), t, sS2), t, sS1), t, sS0);
 
                 p /= q;
 
@@ -220,14 +220,14 @@ namespace MaxMath
                 s = sqrt(z);
                 u = new quadruple.ConstChecked(new quadruple(0, s.Value.value.hi64), s.Promise);
                 f2 = s - u;
-                w = quadruple.fnmadd(u, u, z);
-                w = quadruple.fnmadd(2 * u, f2, w);
-                w = quadruple.fnmadd(f2, f2, w);
+                w = MaxMath.quadruple.fnmadd(u, u, z);
+                w = MaxMath.quadruple.fnmadd(2 * u, f2, w);
+                w = MaxMath.quadruple.fnmadd(f2, f2, w);
                 w /= 2 * s;
 
-                p = quadruple.fmadd(quadruple.fmadd(quadruple.fmadd(quadruple.fmadd(quadruple.fmadd(quadruple.fmadd(quadruple.fmadd(quadruple.fmadd(quadruple.fmadd(pS9, z, pS8), z, pS7), z, pS6), z, pS5), z, pS4), z, pS3), z, pS2), z, pS1), z, pS0) * z;
-                q = quadruple.fmadd(quadruple.fmadd(quadruple.fmadd(quadruple.fmadd(quadruple.fmadd(quadruple.fmadd(quadruple.fmadd(quadruple.fmadd(z + qS8, z, qS7), z, qS6), z, qS5), z, qS4), z, qS3), z, qS2), z, qS1), z, qS0);
-                r = s + quadruple.fmadd(s, p / q, w);
+                p = MaxMath.quadruple.fmadd(MaxMath.quadruple.fmadd(MaxMath.quadruple.fmadd(MaxMath.quadruple.fmadd(MaxMath.quadruple.fmadd(MaxMath.quadruple.fmadd(MaxMath.quadruple.fmadd(MaxMath.quadruple.fmadd(MaxMath.quadruple.fmadd(pS9, z, pS8), z, pS7), z, pS6), z, pS5), z, pS4), z, pS3), z, pS2), z, pS1), z, pS0) * z;
+                q = MaxMath.quadruple.fmadd(MaxMath.quadruple.fmadd(MaxMath.quadruple.fmadd(MaxMath.quadruple.fmadd(MaxMath.quadruple.fmadd(MaxMath.quadruple.fmadd(MaxMath.quadruple.fmadd(MaxMath.quadruple.fmadd(z + qS8, z, qS7), z, qS6), z, qS5), z, qS4), z, qS3), z, qS2), z, qS1), z, qS0);
+                r = s + MaxMath.quadruple.fmadd(s, p / q, w);
             
                 if (sign != 0)
                 {

@@ -2494,17 +2494,17 @@ namespace MaxMath
         [MethodImpl(MethodImplOptions.AggressiveInlining)]
         public static quadruple nexttoward(quadruple from, quadruple to, Promise promises = Promise.Nothing)
         {
-            Promise basePromise = (promises.Promises(Promise.NonZero)  ? FloatingPointPromise<quadruple>.NON_ZERO                               : Promise.Nothing)
+            Promise basePromise = (promises.Promises(Promise.NonZero)  ? FloatingPointPromise<quadruple>.NON_ZERO                                          : Promise.Nothing)
                                 | (promises.Promises(Promise.Unsafe0)  ? FloatingPointPromise<quadruple>.NOT_NAN | FloatingPointPromise<quadruple>.NOT_INF : Promise.Nothing)
-                                | (promises.Promises(Promise.Positive) ? FloatingPointPromise<quadruple>.POSITIVE                               : Promise.Nothing)
-                                | (promises.Promises(Promise.Negative) ? FloatingPointPromise<quadruple>.NEGATIVE                               : Promise.Nothing);
+                                | (promises.Promises(Promise.Positive) ? FloatingPointPromise<quadruple>.POSITIVE                                          : Promise.Nothing)
+                                | (promises.Promises(Promise.Negative) ? FloatingPointPromise<quadruple>.NEGATIVE                                          : Promise.Nothing);
 
             quadruple.ConstChecked promisedFrom = from;
             quadruple.ConstChecked promisedTo = to;
             promisedFrom.Promise |= basePromise;
             promisedTo.Promise |= basePromise;
 
-            Int128 isGreater = (Int128)UInt128.blendmask(quadruple.GreaterThan(promisedFrom, promisedTo));
+            Int128 isGreater = (Int128)MaxMath.UInt128.blendmask(MaxMath.quadruple.GreaterThan(promisedFrom, promisedTo));
             Int128 __x = asint128(from);
             Int128 summand;
             long signx = (long)__x.hi64 >> 63;
@@ -2523,21 +2523,21 @@ namespace MaxMath
             }
             else
             {
-                Int128 zeroMask = (Int128)UInt128.blendmask(__x.hi64 != 1ul << 63) ^ (-tolong(__x.IsZero) & isGreater);
+                Int128 zeroMask = (Int128)MaxMath.UInt128.blendmask(__x.hi64 != 1ul << 63) ^ (-tolong(__x.IsZero) & isGreater);
                 summand = 1 | (signx128 & zeroMask);
                 __x = (__x & (isGreater | zeroMask)) | andnot(new Int128(0x0000_0000_0000_0002, 0x8000_0000_0000_0000) & isGreater, zeroMask);
             }
 
             if (!promises.Promises(Promise.Unsafe0))
             {
-                Int128 xNotInf = (Int128)UInt128.blendmask(((UInt128)__x & quadruple.SIGNALING_EXPONENT) != quadruple.SIGNALING_EXPONENT);
-                Int128 eitherNaN = (Int128)UInt128.blendmask((new UInt128(__x.lo64, __x.hi64 & 0x7FFF_FFFF_FFFF_FFFFul) > quadruple.SIGNALING_EXPONENT) | (new UInt128(to.value.lo64, to.value.hi64 & 0x7FFF_FFFF_FFFF_FFFFul) > quadruple.SIGNALING_EXPONENT));
+                Int128 xNotInf = (Int128)MaxMath.UInt128.blendmask(((UInt128)__x & MaxMath.quadruple.SIGNALING_EXPONENT) != MaxMath.quadruple.SIGNALING_EXPONENT);
+                Int128 eitherNaN = (Int128)MaxMath.UInt128.blendmask((new UInt128(__x.lo64, __x.hi64 & 0x7FFF_FFFF_FFFF_FFFFul) > MaxMath.quadruple.SIGNALING_EXPONENT) | (new UInt128(to.value.lo64, to.value.hi64 & 0x7FFF_FFFF_FFFF_FFFFul) > MaxMath.quadruple.SIGNALING_EXPONENT));
                 summand = andnot(summand & xNotInf, eitherNaN);
                 __x |= eitherNaN;
             }
 
             summand = (summand ^ isGreater) - isGreater;
-            long neq = -tolong(quadruple.NotEqual(promisedFrom, promisedTo));
+            long neq = -tolong(MaxMath.quadruple.NotEqual(promisedFrom, promisedTo));
             Int128 neq128 = new Int128(neq, neq);
             summand &= neq128;
 

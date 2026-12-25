@@ -1019,8 +1019,8 @@ namespace MaxMath
                 constexpr.ASSUME((result & (Int128)(n - 1)) == 0);
             }
         
-            bool overflow = (n > (UInt128)Int128.MaxValue)
-                         || (x < 0 && x < Int128.MinValue + ((Int128)n - 1));
+            bool overflow = (n > (UInt128)MaxMath.Int128.MaxValue)
+                         || (x < 0 && x < MaxMath.Int128.MinValue + ((Int128)n - 1));
 
             if (constexpr.IS_FALSE(overflow))
             {

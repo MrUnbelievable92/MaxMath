@@ -524,7 +524,7 @@ namespace MaxMath
                 case 32: return /*263_130_836_933_693_530_167_218_012_160_000_000*/new UInt128(0xAC18_B9A5_8000_0000, 0x0032_AD5A_155C_6748);
                 case 33: return /*8_683_317_618_811_886_495_518_194_401_280_000_000*/new UInt128(0x2F2F_EE55_8000_0000, 0x0688_589C_C0E9_505E);
                 case 34: return /*295_232_799_039_604_140_847_618_609_643_520_000_000*/new UInt128(0x445D_A75B_0000_0000, 0xDE1B_C4D1_9EFC_AC82);
-                case 35: return UInt128.MaxValue;
+                case 35: return MaxMath.UInt128.MaxValue;
 
                 default: throw Assert.Unreachable();
             }

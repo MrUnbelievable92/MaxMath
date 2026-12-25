@@ -2008,19 +2008,19 @@ namespace MaxMath
         
             if (abs(x) == 0)
             {
-                return copysign(quadruple.PositiveInfinity, x);
+                return copysign(MaxMath.quadruple.PositiveInfinity, x);
             }
             if ((((long)x.value.hi64 < 0) 
                & (x.value.hi64 < 0xFFFF_0000_0000_0000) 
                & isint(x))
-              | (x.value.hi64 & quadruple.SIGNALING_EXPONENT.hi64) == quadruple.SIGNALING_EXPONENT.hi64)
+              | (x.value.hi64 & MaxMath.quadruple.SIGNALING_EXPONENT.hi64) == MaxMath.quadruple.SIGNALING_EXPONENT.hi64)
             {
-                return quadruple.NaN;
+                return MaxMath.quadruple.NaN;
             }
         
             if (x >= 1756)
             {
-                return quadruple.PositiveInfinity;
+                return MaxMath.quadruple.PositiveInfinity;
             }
             else
             {
@@ -2062,7 +2062,7 @@ namespace MaxMath
                 if (isinf(ret) 
                   & x != 0)
                 {
-                    return copysign(quadruple.PositiveInfinity, negateif(x, negTest & ((int)x & 1) == 0));
+                    return copysign(MaxMath.quadruple.PositiveInfinity, negateif(x, negTest & ((int)x & 1) == 0));
                 }
                 else if (ret == 0)
                 {
@@ -2744,7 +2744,7 @@ namespace MaxMath
             {
                 eps += x_eps / (x + i);
                 quadruple hi = ret * (x + i);
-                quadruple lo = quadruple.mulAddF128(ret, x + i, hi, false, true);
+                quadruple lo = MaxMath.quadruple.mulAddF128(ret, x + i, hi, false, true);
                 ret = hi;
                 eps += lo / ret;
             }
@@ -2760,7 +2760,7 @@ namespace MaxMath
             y = LUT.QUADRUPLE.gamma_NEVAL(p + idx--);
             do
             {
-                y = quadruple.fmadd(y, x, LUT.QUADRUPLE.gamma_NEVAL(p + idx--));
+                y = MaxMath.quadruple.fmadd(y, x, LUT.QUADRUPLE.gamma_NEVAL(p + idx--));
             }
             while (--n > 0);
             return y;
@@ -2775,7 +2775,7 @@ namespace MaxMath
             y = x + LUT.QUADRUPLE.gamma_DEVAL(p + idx--);
             do
             {
-                y = quadruple.fmadd(y, x, LUT.QUADRUPLE.gamma_DEVAL(p + idx--));
+                y = MaxMath.quadruple.fmadd(y, x, LUT.QUADRUPLE.gamma_DEVAL(p + idx--));
             }
             while (--n > 0);
             return y;
@@ -2817,15 +2817,15 @@ namespace MaxMath
                 quadruple xi = x + i;
                 quadruple quot = t / xi;
                 quadruple mhi = quot * xi;
-                quadruple mlo = quadruple.mulAddF128(quot, xi, mhi, false, true);
+                quadruple mlo = MaxMath.quadruple.mulAddF128(quot, xi, mhi, false, true);
                 quadruple quot_lo = (t - mhi - mlo) / xi - t * x_eps / (xi * xi);
                 quadruple rhi = ret * quot;
-                quadruple rlo = quadruple.mulAddF128(ret, quot, rhi, false, true);
+                quadruple rlo = MaxMath.quadruple.mulAddF128(ret, quot, rhi, false, true);
                 quadruple rpq = ret + quot;
                 quadruple rpq_eps = (ret - rpq) + quot;
                 quadruple nret = rpq + rhi;
                 quadruple nret_eps = (rpq - nret) + rhi;
-                ret_eps += quadruple.fmadd(ret_eps, quot, rpq_eps + nret_eps + rlo) + quot_lo + quot_lo * (ret + ret_eps);
+                ret_eps += MaxMath.quadruple.fmadd(ret_eps, quot, rpq_eps + nret_eps + rlo) + quot_lo + quot_lo * (ret + ret_eps);
                 ret = nret;
             }
             return ret + ret_eps;
@@ -2842,7 +2842,7 @@ namespace MaxMath
             if (((i & 1) == 0 )
               & (i == -2 * x))
             {
-                return quadruple.PositiveInfinity;
+                return MaxMath.quadruple.PositiveInfinity;
             }
               
             quadruple xn = ((i & 1) == 0 ? -i / 2 : (-i - 1) / 2);
@@ -2855,7 +2855,7 @@ namespace MaxMath
             if (i < 2)
             {
                 int j = floortoint(-8 * x) - 16;
-                quadruple x_adj = quadruple.fnmadd(-33 - 2 * j, 0.0625, x);
+                quadruple x_adj = MaxMath.quadruple.fnmadd(-33 - 2 * j, 0.0625, x);
 
                 int deg = LUT.QUADRUPLE.gamma_poly_deg(j);
                 int end = LUT.QUADRUPLE.gamma_poly_end(j);
@@ -2863,7 +2863,7 @@ namespace MaxMath
 
                 for (j = 1; j <= deg; j++)
                 {
-                    g = quadruple.fmadd(g, x_adj, LUT.QUADRUPLE.gamma_poly_coeff(end - j));
+                    g = MaxMath.quadruple.fmadd(g, x_adj, LUT.QUADRUPLE.gamma_poly_coeff(end - j));
                 }
         	    
                 return log1p(g * xdiff / (x - xn));
@@ -2880,7 +2880,7 @@ namespace MaxMath
                 quadruple x0diff2 = negateif(xdiff, (i & 1) == 0) * 0.5;
                 lg_sincospi(x0diff2, out quadruple sx0d2, out quadruple cx0d2);
                 lg_sincospi(x_idiff, out quadruple q, out quadruple p);
-                log_sinpi_ratio = log1p(2 * sx0d2 * quadruple.fmsub(cx0d2, p / q, sx0d2));
+                log_sinpi_ratio = log1p(2 * sx0d2 * MaxMath.quadruple.fmsub(cx0d2, p / q, sx0d2));
             }
         
             quadruple log_gamma_ratio;
@@ -2915,7 +2915,7 @@ namespace MaxMath
             bterm[0] = dlast * LUT.QUADRUPLE.gamma_lgamma_coeff(0);
             for (int j = 1; j < 27; j++)
             {
-                quadruple dnext = quadruple.fmadd(dlast, y0r2, elast);
+                quadruple dnext = MaxMath.quadruple.fmadd(dlast, y0r2, elast);
                 quadruple enext = elast * yr2;
                 bterm[j] = dnext * LUT.QUADRUPLE.gamma_lgamma_coeff(j);
                 dlast = dnext;
@@ -3003,7 +3003,7 @@ namespace MaxMath
                             z -= LUT.QUADRUPLE.gamma_x0b;
                             p = gamma_neval(z, LUT.QUADRUPLE.gamma_RN1R5, LUT.QUADRUPLE.gamma_NRN1R5) / gamma_deval(z, LUT.QUADRUPLE.gamma_RD1R5, LUT.QUADRUPLE.gamma_NRD1R5);
                             p *= z;
-                            p = quadruple.fmadd(p, z, LUT.QUADRUPLE.gamma_y0b);
+                            p = MaxMath.quadruple.fmadd(p, z, LUT.QUADRUPLE.gamma_y0b);
                             p += LUT.QUADRUPLE.gamma_y0a;
                         }
                         else if (x <= 0.875)
@@ -3031,7 +3031,7 @@ namespace MaxMath
                     	        z -= LUT.QUADRUPLE.gamma_x0b;
                     	        p = gamma_neval(z, LUT.QUADRUPLE.gamma_RN1R5, LUT.QUADRUPLE.gamma_NRN1R5) / gamma_deval(z, LUT.QUADRUPLE.gamma_RD1R5, LUT.QUADRUPLE.gamma_NRD1R5);
                                 p *= z;
-                                p = quadruple.fmadd(p, z, LUT.QUADRUPLE.gamma_y0b);
+                                p = MaxMath.quadruple.fmadd(p, z, LUT.QUADRUPLE.gamma_y0b);
                                 p += LUT.QUADRUPLE.gamma_y0a;
                     	    }
                             else if (x <= 0.875)
@@ -3076,7 +3076,7 @@ namespace MaxMath
                             z -= LUT.QUADRUPLE.gamma_x0b;
                             p = gamma_neval(z, LUT.QUADRUPLE.gamma_RN1R5, LUT.QUADRUPLE.gamma_NRN1R5) / gamma_deval(z, LUT.QUADRUPLE.gamma_RD1R5, LUT.QUADRUPLE.gamma_NRD1R5);
                             p *= z;
-                            p = quadruple.fmadd(p, z, LUT.QUADRUPLE.gamma_y0b);
+                            p = MaxMath.quadruple.fmadd(p, z, LUT.QUADRUPLE.gamma_y0b);
                             p += LUT.QUADRUPLE.gamma_y0a;
                         }
                         break;
@@ -3089,7 +3089,7 @@ namespace MaxMath
                             z -= LUT.QUADRUPLE.gamma_x0b;
                             p = gamma_neval(z, LUT.QUADRUPLE.gamma_RN1R5, LUT.QUADRUPLE.gamma_NRN1R5) / gamma_deval(z, LUT.QUADRUPLE.gamma_RD1R5, LUT.QUADRUPLE.gamma_NRD1R5);
                             p *= z;
-                            p = quadruple.fmadd(p, z, LUT.QUADRUPLE.gamma_y0b);
+                            p = MaxMath.quadruple.fmadd(p, z, LUT.QUADRUPLE.gamma_y0b);
                             p += LUT.QUADRUPLE.gamma_y0a;
                         }
                         else if (x < 1.875)
@@ -3223,7 +3223,7 @@ namespace MaxMath
             {
                 if (x > new quadruple(0xD7EA_44AE_6D20_3DF6, 0x7FF1_71AA_9917_FFFB))
                 {
-                    return negateif(quadruple.PositiveInfinity, sign < 0);
+                    return negateif(MaxMath.quadruple.PositiveInfinity, sign < 0);
                 }
                 if (x > new quadruple(0x0000_0000_0000_0000, 0x4077_0000_0000_0000))
                 {
@@ -3231,7 +3231,7 @@ namespace MaxMath
                 }
 
                 q = new quadruple(0x4A69_2979_2002_8832, 0x3FFE_D67F_1C86_4BEB) - x;
-                q = quadruple.fmadd(x - 0.5, log(x), q);
+                q = MaxMath.quadruple.fmadd(x - 0.5, log(x), q);
                 if (x > new quadruple(0x0000_0000_0000_0000, 0x403A_BC16_D674_EC80))
                 {
                     return q;
@@ -3324,7 +3324,7 @@ namespace MaxMath
 	            	          * exp(-x_adj)
 	            	          * sqrt(TAU_QUAD / x_adj)
 	            	          / prod);
-                exp_adj = quadruple.fmadd(x_eps, log(x_adj), exp_adj);
+                exp_adj = MaxMath.quadruple.fmadd(x_eps, log(x_adj), exp_adj);
                 quadruple bsum = gamma_coeff13;
                 quadruple x_adj2 = square(x_adj);
 	            bsum = bsum / x_adj2 + gamma_coeff12;
@@ -3342,7 +3342,7 @@ namespace MaxMath
 	            bsum = bsum / x_adj2 + gamma_coeff0;
                 exp_adj += bsum / x_adj;
 
-                return quadruple.fmadd(ret, expm1(exp_adj), ret);
+                return MaxMath.quadruple.fmadd(ret, expm1(exp_adj), ret);
             }
         }
 	}

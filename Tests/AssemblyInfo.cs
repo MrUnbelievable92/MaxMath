@@ -7,7 +7,7 @@ using System.Runtime.InteropServices;
 [assembly: AssemblyConfiguration("")]
 [assembly: AssemblyCompany("")]
 [assembly: AssemblyProduct("MaxMath.Tests")]
-[assembly: AssemblyCopyright("Copyright © 2020 - 2026 Maximilian Kalimon")]
+[assembly: AssemblyCopyright("Copyright © 2020 - 2027 Maximilian Kalimon")]
 [assembly: AssemblyTrademark("")]
 [assembly: AssemblyCulture("")]
 
@@ -21,6 +21,6 @@ using System.Runtime.InteropServices;
 [assembly: SuppressMessage("Style", "IDE0057: Substring can be simplified", Justification = "Coding Guidelines")]
 [assembly: SuppressMessage("Style", "IDE0034: 'default' expression can be simplified", Justification = "Coding Guidelines")]
 
-[assembly: AssemblyVersion("3.1")]
-[assembly: AssemblyFileVersion("3.1")]
-[assembly: AssemblyInformationalVersion("3.1 Release")]
+[assembly: AssemblyVersion("3.1.1")]
+[assembly: AssemblyFileVersion("3.1.1")]
+[assembly: AssemblyInformationalVersion("3.1.1 Release")]

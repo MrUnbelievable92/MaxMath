@@ -1099,7 +1099,7 @@ namespace MaxMath
 
             __UInt256__ product = __UInt256__.umul256(x, y);
 
-            return select(product.lo128, UInt128.MaxValue, product.hi128.IsNotZero);
+            return select(product.lo128, MaxMath.UInt128.MaxValue, product.hi128.IsNotZero);
         }
 
 
@@ -1445,7 +1445,7 @@ namespace MaxMath
                 return addsaturated(x, x);
             }
 
-            UInt128 product = UInt128.umul128(x, y);
+            UInt128 product = MaxMath.UInt128.umul128(x, y);
 
             return product.lo64 | (ulong)(-(long)tobyte(product.hi64 != 0));
         }
@@ -1809,7 +1809,7 @@ namespace MaxMath
                 return addsaturated(x, x);
             }
 
-            Int128 product = UInt128.imul128(x, y);
+            Int128 product = MaxMath.UInt128.imul128(x, y);
 
             return (long)product.hi64 < -1 ? long.MinValue : product.hi64 != 0 ? long.MaxValue : (long)product.lo64;
         }
@@ -1928,7 +1928,7 @@ namespace MaxMath
         [MethodImpl(MethodImplOptions.AggressiveInlining)]
         public static quadruple mulsaturated(quadruple x, quadruple y)
         {
-            return clamp(x * y, quadruple.MinValue, quadruple.MaxValue);
+            return clamp(x * y, MaxMath.quadruple.MinValue, MaxMath.quadruple.MaxValue);
         }
     }
 }

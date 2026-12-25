@@ -2637,7 +2637,7 @@ namespace MaxMath
                 }
 
                 y += y;
-                b = 1 + UInt128.umul128(3 * y, y + 1);
+                b = 1 + MaxMath.UInt128.umul128(3 * y, y + 1);
 
                 if ((__x >> 33) >= b)
                 {
@@ -2646,7 +2646,7 @@ namespace MaxMath
                 }
 
                 y += y;
-                b = 1 + UInt128.umul128(3 * y, y + 1);
+                b = 1 + MaxMath.UInt128.umul128(3 * y, y + 1);
 
                 if ((__x >> 30) >= b)
                 {
@@ -2655,7 +2655,7 @@ namespace MaxMath
                 }
 
                 y += y;
-                b = 1 + UInt128.umul128(3 * y, y + 1);
+                b = 1 + MaxMath.UInt128.umul128(3 * y, y + 1);
 
                 if ((__x >> 27) >= b)
                 {
@@ -2664,7 +2664,7 @@ namespace MaxMath
                 }
 
                 y += y;
-                b = 1 + UInt128.umul128(3 * y, y + 1);
+                b = 1 + MaxMath.UInt128.umul128(3 * y, y + 1);
 
                 if ((__x >> 24) >= b)
                 {
@@ -2673,7 +2673,7 @@ namespace MaxMath
                 }
 
                 y += y;
-                b = 1 + UInt128.umul128(3 * y, y + 1);
+                b = 1 + MaxMath.UInt128.umul128(3 * y, y + 1);
 
                 if ((__x >> 21) >= b)
                 {
@@ -2682,7 +2682,7 @@ namespace MaxMath
                 }
 
                 y += y;
-                b = 1 + UInt128.umul128(3 * y, y + 1);
+                b = 1 + MaxMath.UInt128.umul128(3 * y, y + 1);
 
                 if ((__x >> 18) >= b)
                 {
@@ -2691,7 +2691,7 @@ namespace MaxMath
                 }
 
                 y += y;
-                b = 1 + UInt128.umul128(3 * y, y + 1);
+                b = 1 + MaxMath.UInt128.umul128(3 * y, y + 1);
 
                 if ((__x >> 15) >= b)
                 {
@@ -2700,7 +2700,7 @@ namespace MaxMath
                 }
 
                 y += y;
-                b = 1 + UInt128.umul128(3 * y, y + 1);
+                b = 1 + MaxMath.UInt128.umul128(3 * y, y + 1);
 
                 if ((__x >> 12) >= b)
                 {
@@ -2709,7 +2709,7 @@ namespace MaxMath
                 }
 
                 y += y;
-                b = 1 + UInt128.umul128(3 * y, y + 1);
+                b = 1 + MaxMath.UInt128.umul128(3 * y, y + 1);
 
                 if ((__x >> 9) >= b)
                 {
@@ -2718,7 +2718,7 @@ namespace MaxMath
                 }
 
                 y += y;
-                b = 1 + UInt128.umul128(3 * y, y + 1);
+                b = 1 + MaxMath.UInt128.umul128(3 * y, y + 1);
 
                 if ((__x >> 6) >= b)
                 {
@@ -2727,7 +2727,7 @@ namespace MaxMath
                 }
 
                 y += y;
-                b = 1 + UInt128.umul128(3 * y, y + 1);
+                b = 1 + MaxMath.UInt128.umul128(3 * y, y + 1);
 
                 if ((__x >> 3) >= b)
                 {
@@ -2736,7 +2736,7 @@ namespace MaxMath
                 }
 
                 y += y;
-                b = 1 + UInt128.umul128(3 * y, y + 1);
+                b = 1 + MaxMath.UInt128.umul128(3 * y, y + 1);
 
                 y += tobyte(__x >= b);
             }

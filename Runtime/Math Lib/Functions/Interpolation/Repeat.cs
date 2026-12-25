@@ -109,9 +109,9 @@ namespace MaxMath
         [MethodImpl(MethodImplOptions.AggressiveInlining)]
         public static quadruple repeat(quadruple x, quadruple length)
         {
-            return clamp(quadruple.fnmadd(length,
-                                          floor(x / length),
-                                          x),
+            return clamp(MaxMath.quadruple.fnmadd(length,
+                                                  floor(x / length),
+                                                  x),
                          0,
                          length);
         }

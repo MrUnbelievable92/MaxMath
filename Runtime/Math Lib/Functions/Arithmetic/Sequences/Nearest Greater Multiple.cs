@@ -963,7 +963,7 @@ namespace MaxMath
             UInt128 result;
             if (promises.Promises(Promise.Unsafe0) || constexpr.IS_TRUE(ispow2(n)))
             {
-                if (promises.Promises(Promise.NoOverflow) || constexpr.IS_TRUE(x <= UInt128.MaxValue - (n - 1)))
+                if (promises.Promises(Promise.NoOverflow) || constexpr.IS_TRUE(x <= MaxMath.UInt128.MaxValue - (n - 1)))
                 {
                     UInt128 m = n - 1;
                     result = andnot(x + m, m);
@@ -980,7 +980,7 @@ namespace MaxMath
                 result = isdivisible(x, n) ? x : x + (n - result);
             }
 
-            if (constexpr.IS_TRUE(x <= UInt128.MaxValue - (n - 1)))
+            if (constexpr.IS_TRUE(x <= MaxMath.UInt128.MaxValue - (n - 1)))
             {
                 //constexpr.ASSUME(result % n == 0);
                 constexpr.ASSUME(result >= x);
@@ -1003,7 +1003,7 @@ namespace MaxMath
 
             if (promises.Promises(Promise.Unsafe0) || constexpr.IS_TRUE(ispow2(n)))
             {
-                if (promises.Promises(Promise.NoOverflow) || constexpr.IS_TRUE(x <= Int128.MaxValue - (Int128)(n - 1)))
+                if (promises.Promises(Promise.NoOverflow) || constexpr.IS_TRUE(x <= MaxMath.Int128.MaxValue - (Int128)(n - 1)))
                 {
                     Int128 m = (Int128)n - 1;
                     result = andnot(x + m, m);
@@ -1020,11 +1020,11 @@ namespace MaxMath
                 result = r > 0 ? x + ((Int128)n - r) : x - r;
             }
             
-            if (constexpr.IS_TRUE(x <= Int128.MaxValue - (Int128)(n - 1)))
+            if (constexpr.IS_TRUE(x <= MaxMath.Int128.MaxValue - (Int128)(n - 1)))
             {
                 //constexpr.ASSUME((result % (Int128)n) == 0);
                 constexpr.ASSUME(result >= x);
-                if (n <= (UInt128)Int128.MaxValue)
+                if (n <= (UInt128)MaxMath.Int128.MaxValue)
                 {
                     constexpr.ASSUME(result < x + (Int128)n || ((x ^ (x + (Int128)n)) & ((Int128)n ^ (x + (Int128)n))) < 0);
                 }

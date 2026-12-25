@@ -326,10 +326,10 @@ namespace MaxMath
             long hi = (long)x.lo64;
             if (!noOverflow.Promises(Promise.NoOverflow))
             {
-                hi = clamp(hi, nabs((long)quadruple.EXPONENT_BIAS), abs((long)quadruple.EXPONENT_BIAS) + 1);
+                hi = clamp(hi, nabs((long)MaxMath.quadruple.EXPONENT_BIAS), abs((long)MaxMath.quadruple.EXPONENT_BIAS) + 1);
             }
 
-            hi = (abs((long)quadruple.EXPONENT_BIAS) << quadruple.MANTISSA_BITS_HI64) + (hi << quadruple.MANTISSA_BITS_HI64);
+            hi = (abs((long)MaxMath.quadruple.EXPONENT_BIAS) << MaxMath.quadruple.MANTISSA_BITS_HI64) + (hi << MaxMath.quadruple.MANTISSA_BITS_HI64);
 
             return new quadruple(0, (ulong)hi);
         }
@@ -344,7 +344,7 @@ namespace MaxMath
         {
             if (!noOverflow.Promises(Promise.NoOverflow))
             {
-                x = new UInt128(x.lo64, min(x.hi64, (ulong)abs((long)quadruple.EXPONENT_BIAS) + 1));
+                x = new UInt128(x.lo64, min(x.hi64, (ulong)abs((long)MaxMath.quadruple.EXPONENT_BIAS) + 1));
             }
 
             return exp2((Int128)x, Promise.NoOverflow);

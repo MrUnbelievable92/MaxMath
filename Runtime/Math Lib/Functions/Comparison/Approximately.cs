@@ -469,14 +469,14 @@ namespace MaxMath
             promisedA.Promise |= basePromise;
             promisedB.Promise |= basePromise;
 
-            quadruple cmp = abs(quadruple.Subtract(promisedB, promisedA));
+            quadruple cmp = abs(MaxMath.quadruple.Subtract(promisedB, promisedA));
 
             if (!promises.Promises(Promise.Unsafe0))
             {
                 bool ainf = isinf(a);
                 bool binf = isinf(b);
-                cmp = select(select(cmp, quadruple.NaN, ainf | binf),
-                             select(0f, quadruple.NaN, quadruple.NotEqual(promisedA, promisedB)),
+                cmp = select(select(cmp, MaxMath.quadruple.NaN, ainf | binf),
+                             select(0f, MaxMath.quadruple.NaN, MaxMath.quadruple.NotEqual(promisedA, promisedB)),
                              ainf & binf);
             }
 

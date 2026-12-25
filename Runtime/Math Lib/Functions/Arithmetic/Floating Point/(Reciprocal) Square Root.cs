@@ -84,13 +84,13 @@ namespace MaxMath
         [MethodImpl(MethodImplOptions.AggressiveInlining)]
         public static quadruple sqrt(quadruple a)
         {
-            return quadruple.SquareRoot(a);
+            return MaxMath.quadruple.SquareRoot(a);
         }
 
         [MethodImpl(MethodImplOptions.AggressiveInlining)]
         internal static quadruple.ConstChecked sqrt(quadruple.ConstChecked a)
         {
-            return quadruple.SquareRoot(a);
+            return MaxMath.quadruple.SquareRoot(a);
         }
 
 
@@ -326,7 +326,7 @@ namespace MaxMath
             threeHalvesG.Promise.MakeFiniteNotNaN();
             threeHalvesG.Promise.Positive = true;
             
-            return quadruple.fmadd(g * mHalfA, square(g), threeHalvesG);
+            return MaxMath.quadruple.fmadd(g * mHalfA, square(g), threeHalvesG);
         }
     }
 }
