@@ -3971,21 +3971,21 @@ namespace MaxMath
 
             UInt128 rawExponent = x.value & SIGN_MASK;
 
-            if (!(promises.Promises(Promise.Unsafe0) || constexpr.IS_TRUE((x.value & SIGN_MASK) < quadruple.SIGNALING_EXPONENT)))
+            if (!(promises.Promises(Promise.Unsafe0) || constexpr.IS_TRUE((x.value & SIGN_MASK) < MaxMath.quadruple.SIGNALING_EXPONENT)))
             {
-                if (Hint.Unlikely(rawExponent >= quadruple.SIGNALING_EXPONENT))
+                if (Hint.Unlikely(rawExponent >= MaxMath.quadruple.SIGNALING_EXPONENT))
                 {
                     return x;
                 }
             }
 
-            int unbiasedExponent = (int)(rawExponent >> quadruple.MANTISSA_BITS);
-            int fractionBits = (quadruple.MANTISSA_BITS + abs(quadruple.EXPONENT_BIAS)) - unbiasedExponent;
+            int unbiasedExponent = (int)(rawExponent >> MaxMath.quadruple.MANTISSA_BITS);
+            int fractionBits = (MaxMath.quadruple.MANTISSA_BITS + abs(MaxMath.quadruple.EXPONENT_BIAS)) - unbiasedExponent;
 
             UInt128 mask = ((UInt128)1 << fractionBits) - 1u;
-            UInt128 validRangeMask = (UInt128)(-tolong(unbiasedExponent - abs(quadruple.EXPONENT_BIAS) < quadruple.MANTISSA_BITS));
+            UInt128 validRangeMask = (UInt128)(-tolong(unbiasedExponent - abs(MaxMath.quadruple.EXPONENT_BIAS) < MaxMath.quadruple.MANTISSA_BITS));
 
-            UInt128 result = x.value & (UInt128)(-tolong(fractionBits <= quadruple.MANTISSA_BITS));
+            UInt128 result = x.value & (UInt128)(-tolong(fractionBits <= MaxMath.quadruple.MANTISSA_BITS));
             result = andnot(result, mask & validRangeMask);
 
             // only here to preserve negative 0
@@ -4020,9 +4020,9 @@ namespace MaxMath
                 if (promises.Promises(Promise.Positive))
                 {
                     #if EVEN_ON_TIE
-                        result = ONE_AS_QUADRUPLE & UInt128.blendmask(__abs >= (bits_resetlowest(ONE_AS_QUADRUPLE) | 1));
+                        result = ONE_AS_QUADRUPLE & MaxMath.UInt128.blendmask(__abs >= (bits_resetlowest(ONE_AS_QUADRUPLE) | 1));
                     #else
-                        result = ONE_AS_QUADRUPLE & UInt128.blendmask(__abs >= bits_resetlowest(ONE_AS_QUADRUPLE));
+                        result = ONE_AS_QUADRUPLE & MaxMath.UInt128.blendmask(__abs >= bits_resetlowest(ONE_AS_QUADRUPLE));
                     #endif
                 }
                 else if (promises.Promises(Promise.Negative))
@@ -4038,15 +4038,15 @@ namespace MaxMath
 				    result &= ~SIGN_MASK;
 
                     #if EVEN_ON_TIE
-                        result |= ONE_AS_QUADRUPLE & UInt128.blendmask(__abs >= (bits_resetlowest(ONE_AS_QUADRUPLE) | 1));
+                        result |= ONE_AS_QUADRUPLE & MaxMath.UInt128.blendmask(__abs >= (bits_resetlowest(ONE_AS_QUADRUPLE) | 1));
                     #else
-                        result |= ONE_AS_QUADRUPLE & UInt128.blendmask(__abs >= bits_resetlowest(ONE_AS_QUADRUPLE)));
+                        result |= ONE_AS_QUADRUPLE & MaxMath.UInt128.blendmask(__abs >= bits_resetlowest(ONE_AS_QUADRUPLE)));
                     #endif
                 }
 			}
 			else if (__abs < LUT.CVT_INT_FP.LIMIT_PRECISE_U128_F128)
 			{
-				int shift = F128_ROUND_SHIFT_BASE - (int)(__abs >> quadruple.MANTISSA_BITS);
+				int shift = F128_ROUND_SHIFT_BASE - (int)(__abs >> MaxMath.quadruple.MANTISSA_BITS);
 				UInt128 mask = bitmask128((ulong)(uint)shift);
 
                 #if EVEN_ON_TIE
@@ -4092,12 +4092,12 @@ namespace MaxMath
                 else
                 {
 				    result &= ~SIGN_MASK;
-                    result |= ONE_AS_QUADRUPLE & UInt128.blendmask(x.value > ~SIGN_MASK);
+                    result |= ONE_AS_QUADRUPLE & MaxMath.UInt128.blendmask(x.value > ~SIGN_MASK);
                 }
 			}
 			else if (__abs < LUT.CVT_INT_FP.LIMIT_PRECISE_U128_F128)
 			{
-				int shift = F128_ROUND_SHIFT_BASE - (int)(__abs.hi64 >> quadruple.MANTISSA_BITS_HI64);
+				int shift = F128_ROUND_SHIFT_BASE - (int)(__abs.hi64 >> MaxMath.quadruple.MANTISSA_BITS_HI64);
 				UInt128 mask = bitmask128((ulong)(uint)shift);
 
                 if (promises.Promises(Promise.Positive))
@@ -4155,7 +4155,7 @@ namespace MaxMath
 			}
 			else if (__abs < asuint128(LUT.CVT_INT_FP.LIMIT_PRECISE_U128_F128))
 			{
-				int shift = F128_ROUND_SHIFT_BASE - (int)(__abs.hi64 >> quadruple.MANTISSA_BITS_HI64);
+				int shift = F128_ROUND_SHIFT_BASE - (int)(__abs.hi64 >> MaxMath.quadruple.MANTISSA_BITS_HI64);
 				UInt128 mask = bitmask128((ulong)(uint)shift);
 
                 if (promises.Promises(Promise.Positive))

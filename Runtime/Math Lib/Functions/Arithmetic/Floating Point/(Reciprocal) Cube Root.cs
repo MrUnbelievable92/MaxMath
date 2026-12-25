@@ -1339,7 +1339,7 @@ namespace MaxMath
         public static quadruple cbrt(quadruple x)
         {
             ulong sign = x.value.hi64 & (1ul << 63);
-            if (!isfinite(x) | quadruple.IsZero(x))
+            if (!isfinite(x) | MaxMath.quadruple.IsZero(x))
             {
                 return x;
             }
@@ -1350,16 +1350,16 @@ namespace MaxMath
             quadruple.ConstChecked y = frexp(__x, out int e);
             y.Promise.MakeFiniteNotNaN();
 
-            y = quadruple.fmadd(y,
-                quadruple.fmadd(y,
-                quadruple.fmsub(y,
-                quadruple.fmadd(y,
-                quadruple.fmsub(y, LUT.R_CBRT.F128_C0,
-                                   LUT.R_CBRT.F128_C1),
-                                   LUT.R_CBRT.F128_C2),
-                                   LUT.R_CBRT.F128_C3),
-                                   LUT.R_CBRT.F128_C4),
-                                   LUT.R_CBRT.F128_C5);
+            y = MaxMath.quadruple.fmadd(y,
+                MaxMath.quadruple.fmadd(y,
+                MaxMath.quadruple.fmsub(y,
+                MaxMath.quadruple.fmadd(y,
+                MaxMath.quadruple.fmsub(y, LUT.R_CBRT.F128_C0,
+                                           LUT.R_CBRT.F128_C1),
+                                           LUT.R_CBRT.F128_C2),
+                                           LUT.R_CBRT.F128_C3),
+                                           LUT.R_CBRT.F128_C4),
+                                           LUT.R_CBRT.F128_C5);
             if (e >= 0)
             {
                 int rem = e;
@@ -1393,12 +1393,12 @@ namespace MaxMath
 
             y = ldexp(y, e);
 
-            y = quadruple.fnmadd(ONE_THIRD_QUADRUPLE,   y - (__x / square(y)),   y);
-            y = quadruple.fnmadd(ONE_THIRD_QUADRUPLE,   y - (__x / square(y)),   y);
+            y = MaxMath.quadruple.fnmadd(ONE_THIRD_QUADRUPLE,   y - (__x / square(y)),   y);
+            y = MaxMath.quadruple.fnmadd(ONE_THIRD_QUADRUPLE,   y - (__x / square(y)),   y);
 
             if (COMPILATION_OPTIONS.FLOAT_PRECISION != FloatPrecision.Low)
             {
-                y = quadruple.fnmadd(ONE_THIRD_QUADRUPLE,   y - (__x / square(y)),   y);
+                y = MaxMath.quadruple.fnmadd(ONE_THIRD_QUADRUPLE,   y - (__x / square(y)),   y);
             }
 
             y.Value = new quadruple(y.Value.value.lo64, y.Value.value.hi64 ^ sign);
@@ -1716,7 +1716,7 @@ namespace MaxMath
             }
             if (x == 0)
             {
-                return new quadruple(quadruple.PositiveInfinity.value.lo64, quadruple.PositiveInfinity.value.hi64 | x.value.hi64);
+                return new quadruple(MaxMath.quadruple.PositiveInfinity.value.lo64, MaxMath.quadruple.PositiveInfinity.value.hi64 | x.value.hi64);
             }
             
             quadruple.ConstChecked __x = abs(x);
@@ -1725,16 +1725,16 @@ namespace MaxMath
             quadruple.ConstChecked y = frexp(__x, out int e);
             y.Promise.MakeFiniteNotNaN();
 
-            y = quadruple.fmadd(y,
-                quadruple.fmadd(y,
-                quadruple.fmsub(y,
-                quadruple.fmadd(y,
-                quadruple.fmsub(y, LUT.R_CBRT.F128_C0,
-                                   LUT.R_CBRT.F128_C1),
-                                   LUT.R_CBRT.F128_C2),
-                                   LUT.R_CBRT.F128_C3),
-                                   LUT.R_CBRT.F128_C4),
-                                   LUT.R_CBRT.F128_C5);
+            y = MaxMath.quadruple.fmadd(y,
+                MaxMath.quadruple.fmadd(y,
+                MaxMath.quadruple.fmsub(y,
+                MaxMath.quadruple.fmadd(y,
+                MaxMath.quadruple.fmsub(y, LUT.R_CBRT.F128_C0,
+                                           LUT.R_CBRT.F128_C1),
+                                           LUT.R_CBRT.F128_C2),
+                                           LUT.R_CBRT.F128_C3),
+                                           LUT.R_CBRT.F128_C4),
+                                           LUT.R_CBRT.F128_C5);
             if (e >= 0)
             {
                 int rem = e;
@@ -1769,12 +1769,12 @@ namespace MaxMath
             y = ldexp(y, e);
             quadruple inv = rcp(y);
 
-            y = inv *  quadruple.fnmadd(thirdX / y,   square(inv),   FOUR_THIRDS_QUADRUPLE);
-            y       *= quadruple.fnmadd(thirdX * y,   square(y),     FOUR_THIRDS_QUADRUPLE);
+            y = inv *  MaxMath.quadruple.fnmadd(thirdX / y,   square(inv),   FOUR_THIRDS_QUADRUPLE);
+            y       *= MaxMath.quadruple.fnmadd(thirdX * y,   square(y),     FOUR_THIRDS_QUADRUPLE);
 
             if (COMPILATION_OPTIONS.FLOAT_PRECISION != FloatPrecision.Low)
             {
-                y *= quadruple.fnmadd(thirdX * y,   square(y),   FOUR_THIRDS_QUADRUPLE);
+                y *= MaxMath.quadruple.fnmadd(thirdX * y,   square(y),   FOUR_THIRDS_QUADRUPLE);
             }
             
             y.Value = new quadruple(y.Value.value.lo64, y.Value.value.hi64 ^ sign);

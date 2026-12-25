@@ -109,7 +109,7 @@ namespace MaxMath
 
 	        if (isnan(x) | isnan(y))
             {
-                return quadruple.NaN;
+                return MaxMath.quadruple.NaN;
             }
 	        else if (x == 1) 
             {
@@ -145,8 +145,8 @@ namespace MaxMath
                     {
 	        	        case 0:  return  pi_o_4 + tiny;
 	        	        case 1:  return -pi_o_4 - tiny;
-	        	        case 2:  return quadruple.fmadd( 3, pi_o_4, tiny);
-	        	        default: return quadruple.fmsub(-3, pi_o_4, tiny);
+	        	        case 2:  return MaxMath.quadruple.fmadd( 3, pi_o_4, tiny);
+	        	        default: return MaxMath.quadruple.fmsub(-3, pi_o_4, tiny);
 	        	    }
 	            } 
                 else 
@@ -168,11 +168,11 @@ namespace MaxMath
                      :  pi_o_2 + tiny;
             }
 
-	        k = (iy - ix) >> quadruple.MANTISSA_BITS_HI64;
+	        k = (iy - ix) >> MaxMath.quadruple.MANTISSA_BITS_HI64;
 
 	        if (k > 120)
             {
-                z = quadruple.fmadd(0.5, pi_lo, pi_o_2);
+                z = MaxMath.quadruple.fmadd(0.5, pi_lo, pi_o_2);
             }
 	        else if ((hx < 0) & (k < -120))
             {

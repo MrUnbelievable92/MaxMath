@@ -695,7 +695,7 @@ namespace MaxMath
             {
                 constexpr.ASSUME(result >= 0);
                 constexpr.ASSUME(result <= x);
-                if (constexpr.IS_TRUE(n <= (UInt128)Int128.MaxValue))
+                if (constexpr.IS_TRUE(n <= (UInt128)MaxMath.Int128.MaxValue))
                 {
                     constexpr.ASSUME(x - result < (Int128)n);
                 }
@@ -704,7 +704,7 @@ namespace MaxMath
             {
                 constexpr.ASSUME(result <= 0);
                 constexpr.ASSUME(result >= x);
-                if (constexpr.IS_TRUE(n <= (UInt128)Int128.MaxValue))
+                if (constexpr.IS_TRUE(n <= (UInt128)MaxMath.Int128.MaxValue))
                 {
                     constexpr.ASSUME(result - x < (Int128)n);
                 }

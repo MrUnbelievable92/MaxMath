@@ -1418,11 +1418,11 @@ namespace MaxMath
         {
             if (promises.Promises(Promise.Unsafe0))
             {
-                if (constexpr.IS_TRUE(quadruple.IsZero(a)))
+                if (constexpr.IS_TRUE(MaxMath.quadruple.IsZero(a)))
                 {
                     return asquadruple(andnot(b.value, new UInt128((long)b.value.hi64 >> 63, (long)b.value.hi64 >> 63)));
                 }
-                if (constexpr.IS_TRUE(quadruple.IsZero(b)))
+                if (constexpr.IS_TRUE(MaxMath.quadruple.IsZero(b)))
                 {
                     return asquadruple(andnot(a.value, new UInt128((long)a.value.hi64 >> 63, (long)a.value.hi64 >> 63)));
                 }
@@ -1434,7 +1434,7 @@ namespace MaxMath
             promisedA.Promise |= basePromise;
             promisedB.Promise |= basePromise;
 
-            return quadruple.LessThan(promisedA, promisedB) ? promisedB : promisedA;
+            return MaxMath.quadruple.LessThan(promisedA, promisedB) ? promisedB : promisedA;
         }
     }
 }

@@ -412,7 +412,7 @@ namespace MaxMath
         [MethodImpl(MethodImplOptions.AggressiveInlining)]
         public static quadruple msub(quadruple a, quadruple b, quadruple c)
         {
-            return quadruple.fmsub(a, b, c);
+            return MaxMath.quadruple.fmsub(a, b, c);
         }
     }
 }

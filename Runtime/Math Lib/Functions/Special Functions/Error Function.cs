@@ -1572,13 +1572,13 @@ namespace MaxMath
         	    {
         	        if (ix < 0x0008_0000_0000_0000)
         	        {
-        	            return 0.0625 * quadruple.fmadd(x, 16 * LUT.QUADRUPLE.erf_efx, 16 * x);
+        	            return 0.0625 * MaxMath.quadruple.fmadd(x, 16 * LUT.QUADRUPLE.erf_efx, 16 * x);
         	        }
 
-        	        return quadruple.fmadd(x, LUT.QUADRUPLE.erf_efx, x);
+        	        return MaxMath.quadruple.fmadd(x, LUT.QUADRUPLE.erf_efx, x);
         	    }
 
-                y = quadruple.fmadd(a, erf_neval(z, LUT.QUADRUPLE.erf_TN1, LUT.QUADRUPLE.erf_NTN1) / erf_deval(z, LUT.QUADRUPLE.erf_TD1, LUT.QUADRUPLE.erf_NTD1), a);
+                y = MaxMath.quadruple.fmadd(a, erf_neval(z, LUT.QUADRUPLE.erf_TN1, LUT.QUADRUPLE.erf_NTN1) / erf_deval(z, LUT.QUADRUPLE.erf_TD1, LUT.QUADRUPLE.erf_NTD1), a);
             }
             else
             {
@@ -1914,56 +1914,56 @@ namespace MaxMath
                     case 2:
                     {
                         z = x - 0.25;
-                        y = quadruple.fmadd(z, erf_neval(z, LUT.QUADRUPLE.erf_RNr13, LUT.QUADRUPLE.erf_NRNr13) / erf_deval(z, LUT.QUADRUPLE.erf_RDr13, LUT.QUADRUPLE.erf_NRDr13), LUT.QUADRUPLE.erf_C13b);
+                        y = MaxMath.quadruple.fmadd(z, erf_neval(z, LUT.QUADRUPLE.erf_RNr13, LUT.QUADRUPLE.erf_NRNr13) / erf_deval(z, LUT.QUADRUPLE.erf_RDr13, LUT.QUADRUPLE.erf_NRDr13), LUT.QUADRUPLE.erf_C13b);
                         y += LUT.QUADRUPLE.erf_C13a;
                         break;
                     }
                     case 3:
                     {
                         z = x - 0.375;
-                        y = quadruple.fmadd(z, erf_neval(z, LUT.QUADRUPLE.erf_RNr14, LUT.QUADRUPLE.erf_NRNr14) / erf_deval(z, LUT.QUADRUPLE.erf_RDr14, LUT.QUADRUPLE.erf_NRDr14), LUT.QUADRUPLE.erf_C14b);
+                        y = MaxMath.quadruple.fmadd(z, erf_neval(z, LUT.QUADRUPLE.erf_RNr14, LUT.QUADRUPLE.erf_NRNr14) / erf_deval(z, LUT.QUADRUPLE.erf_RDr14, LUT.QUADRUPLE.erf_NRDr14), LUT.QUADRUPLE.erf_C14b);
                         y += LUT.QUADRUPLE.erf_C14a;
                         break;
                     }
                     case 4:
                     {
                         z = x - 0.5;
-                        y = quadruple.fmadd(z, erf_neval(z, LUT.QUADRUPLE.erf_RNr15, LUT.QUADRUPLE.erf_NRNr15) / erf_deval(z, LUT.QUADRUPLE.erf_RDr15, LUT.QUADRUPLE.erf_NRDr15), LUT.QUADRUPLE.erf_C15b);
+                        y = MaxMath.quadruple.fmadd(z, erf_neval(z, LUT.QUADRUPLE.erf_RNr15, LUT.QUADRUPLE.erf_NRNr15) / erf_deval(z, LUT.QUADRUPLE.erf_RDr15, LUT.QUADRUPLE.erf_NRDr15), LUT.QUADRUPLE.erf_C15b);
                         y += LUT.QUADRUPLE.erf_C15a;
                         break;
                     }
                     case 5:
                     {
                         z = x - 0.625;
-                        y = quadruple.fmadd(z, erf_neval(z, LUT.QUADRUPLE.erf_RNr16, LUT.QUADRUPLE.erf_NRNr16) / erf_deval(z, LUT.QUADRUPLE.erf_RDr16, LUT.QUADRUPLE.erf_NRDr16), LUT.QUADRUPLE.erf_C16b);
+                        y = MaxMath.quadruple.fmadd(z, erf_neval(z, LUT.QUADRUPLE.erf_RNr16, LUT.QUADRUPLE.erf_NRNr16) / erf_deval(z, LUT.QUADRUPLE.erf_RDr16, LUT.QUADRUPLE.erf_NRDr16), LUT.QUADRUPLE.erf_C16b);
                         y += LUT.QUADRUPLE.erf_C16a;
                         break;
                     }
                     case 6:
                     {
                         z = x - 0.75;
-                        y = quadruple.fmadd(z, erf_neval(z, LUT.QUADRUPLE.erf_RNr17, LUT.QUADRUPLE.erf_NRNr17) / erf_deval(z, LUT.QUADRUPLE.erf_RDr17, LUT.QUADRUPLE.erf_NRDr17), LUT.QUADRUPLE.erf_C17b);
+                        y = MaxMath.quadruple.fmadd(z, erf_neval(z, LUT.QUADRUPLE.erf_RNr17, LUT.QUADRUPLE.erf_NRNr17) / erf_deval(z, LUT.QUADRUPLE.erf_RDr17, LUT.QUADRUPLE.erf_NRDr17), LUT.QUADRUPLE.erf_C17b);
                         y += LUT.QUADRUPLE.erf_C17a;
                         break;
                     }
                     case 7:
                     {
                         z = x - 0.875;
-                        y = quadruple.fmadd(z, erf_neval(z, LUT.QUADRUPLE.erf_RNr18, LUT.QUADRUPLE.erf_NRNr18) / erf_deval(z, LUT.QUADRUPLE.erf_RDr18, LUT.QUADRUPLE.erf_NRDr18), LUT.QUADRUPLE.erf_C18b);
+                        y = MaxMath.quadruple.fmadd(z, erf_neval(z, LUT.QUADRUPLE.erf_RNr18, LUT.QUADRUPLE.erf_NRNr18) / erf_deval(z, LUT.QUADRUPLE.erf_RDr18, LUT.QUADRUPLE.erf_NRDr18), LUT.QUADRUPLE.erf_C18b);
                         y += LUT.QUADRUPLE.erf_C18a;
                         break;
                     }
                     case 8:
                     {
                         z = x - 1;
-                        y = quadruple.fmadd(z, erf_neval(z, LUT.QUADRUPLE.erf_RNr19, LUT.QUADRUPLE.erf_NRNr19) / erf_deval(z, LUT.QUADRUPLE.erf_RDr19, LUT.QUADRUPLE.erf_NRDr19), LUT.QUADRUPLE.erf_C19b);
+                        y = MaxMath.quadruple.fmadd(z, erf_neval(z, LUT.QUADRUPLE.erf_RNr19, LUT.QUADRUPLE.erf_NRNr19) / erf_deval(z, LUT.QUADRUPLE.erf_RDr19, LUT.QUADRUPLE.erf_NRDr19), LUT.QUADRUPLE.erf_C19b);
                         y += LUT.QUADRUPLE.erf_C19a;
                         break;
                     }
                     default:
                     {
                         z = x - 1.125;
-                        y = quadruple.fmadd(z, erf_neval(z, LUT.QUADRUPLE.erf_RNr20, LUT.QUADRUPLE.erf_NRNr20) / erf_deval(z, LUT.QUADRUPLE.erf_RDr20, LUT.QUADRUPLE.erf_NRDr20), LUT.QUADRUPLE.erf_C20b);
+                        y = MaxMath.quadruple.fmadd(z, erf_neval(z, LUT.QUADRUPLE.erf_RNr20, LUT.QUADRUPLE.erf_NRNr20) / erf_deval(z, LUT.QUADRUPLE.erf_RDr20, LUT.QUADRUPLE.erf_NRDr20), LUT.QUADRUPLE.erf_C20b);
                         y += LUT.QUADRUPLE.erf_C20a;
                         break;
                     }
@@ -1997,7 +1997,7 @@ namespace MaxMath
                     case 7: p = erf_neval(z, LUT.QUADRUPLE.erf_RNr8, LUT.QUADRUPLE.erf_NRNr8) / erf_deval(z, LUT.QUADRUPLE.erf_RDr8, LUT.QUADRUPLE.erf_NRDr8); break;
                 }
                 z.Value = new quadruple(x.value.lo64 & 0xFE00_0000_0000_0000, x.value.hi64);
-                r = exp(quadruple.fnmsub(z, z, 0.5625)) * exp(quadruple.fmadd(z - x, z + x, + p));
+                r = exp(MaxMath.quadruple.fnmsub(z, z, 0.5625)) * exp(MaxMath.quadruple.fmadd(z - x, z + x, + p));
                 r /= x;
                 if (sign < 0)
                 {
@@ -2031,7 +2031,7 @@ namespace MaxMath
             y = LUT.QUADRUPLE.erf_NEVAL(p + idx--);
             do
             {
-                y = quadruple.fmadd(y, x, LUT.QUADRUPLE.erf_NEVAL(p + idx--));
+                y = MaxMath.quadruple.fmadd(y, x, LUT.QUADRUPLE.erf_NEVAL(p + idx--));
             }
             while (--n > 0);
             return y;
@@ -2046,7 +2046,7 @@ namespace MaxMath
             y = x + LUT.QUADRUPLE.erf_DEVAL(p + idx--);
             do
             {
-                y = quadruple.fmadd(y, x, LUT.QUADRUPLE.erf_DEVAL(p + idx--));
+                y = MaxMath.quadruple.fmadd(y, x, LUT.QUADRUPLE.erf_DEVAL(p + idx--));
             }
             while (--n > 0);
             return y;

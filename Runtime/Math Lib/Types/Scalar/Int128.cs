@@ -521,11 +521,11 @@ namespace MaxMath
         {
             if (constexpr.IS_CONST(left))
             {
-                return (Int128)UInt128.__const.imul(right, left);
+                return (Int128)MaxMath.UInt128.__const.imul(right, left);
             }
             else if (constexpr.IS_CONST(right))
             {
-                return (Int128)UInt128.__const.imul(left, right);
+                return (Int128)MaxMath.UInt128.__const.imul(left, right);
             }
 
             return UInt128.imul(left, right);
@@ -536,11 +536,11 @@ namespace MaxMath
         {
             if (constexpr.IS_CONST(left))
             {
-                return (Int128)UInt128.__const.imul(right, left);
+                return (Int128)MaxMath.UInt128.__const.imul(right, left);
             }
             else if (constexpr.IS_CONST(right))
             {
-                return (Int128)UInt128.__const.imul(left, right);
+                return (Int128)MaxMath.UInt128.__const.imul(left, right);
             }
 
             return UInt128.imul(left, right);
@@ -560,11 +560,11 @@ namespace MaxMath
         {
             if (constexpr.IS_CONST(left))
             {
-                return (Int128)UInt128.__const.umul((UInt128)right, (UInt128)left);
+                return (Int128)MaxMath.UInt128.__const.umul((UInt128)right, (UInt128)left);
             }
             else if (constexpr.IS_CONST(right))
             {
-                return (Int128)UInt128.__const.umul((UInt128)left, (UInt128)right);
+                return (Int128)MaxMath.UInt128.__const.umul((UInt128)left, (UInt128)right);
             }
 
             return UInt128.imul(left, right);
@@ -587,7 +587,7 @@ Assert.AreNotEqual(right, (Int128)0);
 
             if (constexpr.IS_CONST(right))
             {
-                return UInt128.__const.idiv(left, right);
+                return MaxMath.UInt128.__const.idiv(left, right);
             }
             else
             {
@@ -602,7 +602,7 @@ Assert.AreNotEqual(right, 0);
 
             if (constexpr.IS_CONST(right))
             {
-                return UInt128.__const.idiv(left, right);
+                return MaxMath.UInt128.__const.idiv(left, right);
             }
             else
             {
@@ -617,7 +617,7 @@ Assert.AreNotEqual(right, 0u);
 
             if (constexpr.IS_CONST(right))
             {
-                return UInt128.__const.idiv(left, right);
+                return MaxMath.UInt128.__const.idiv(left, right);
             }
             else
             {
@@ -633,7 +633,7 @@ Assert.AreNotEqual(right, 0);
 
             if (constexpr.IS_CONST(right))
             {
-                return UInt128.__const.irem(left, right);
+                return MaxMath.UInt128.__const.irem(left, right);
             }
             else
             {
@@ -650,7 +650,7 @@ Assert.AreNotEqual(right, 0);
 
             if (constexpr.IS_CONST(right))
             {
-                return UInt128.__const.irem(left, right);
+                return MaxMath.UInt128.__const.irem(left, right);
             }
             else
             {
@@ -667,7 +667,7 @@ Assert.AreNotEqual(right, 0u);
 
             if (constexpr.IS_CONST(right))
             {
-                return UInt128.__const.irem(left, right);
+                return MaxMath.UInt128.__const.irem(left, right);
             }
             else
             {
@@ -946,7 +946,7 @@ Assert.AreNotEqual(right, 0u);
 
             if (constexpr.IS_CONST(n))
             {
-                result = UInt128.__const.sarint128(value, n);
+                result = MaxMath.UInt128.__const.sarint128(value, n);
             }
             if (constexpr.IS_TRUE(value >= 0))
             {
@@ -1745,7 +1745,7 @@ Assert.AreNotEqual(right, 0u);
 
             while (cpy >= 10u)
             {
-                cpy = UInt128.__const.divrem10(cpy, out ulong rem);
+                cpy = MaxMath.UInt128.__const.divrem10(cpy, out ulong rem);
 
                 *currentDigit-- = DECIMAL_DIGITS[rem];
             }

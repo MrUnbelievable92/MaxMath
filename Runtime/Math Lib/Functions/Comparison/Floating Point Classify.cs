@@ -1391,7 +1391,7 @@ namespace MaxMath
         public static bool isinf(quadruple x)
         {
             return !COMPILATION_OPTIONS.FLOAT_NO_INF
-                && abs(x).value == quadruple.SIGNALING_EXPONENT;
+                && abs(x).value == MaxMath.quadruple.SIGNALING_EXPONENT;
         }
 
         [MethodImpl(MethodImplOptions.AggressiveInlining)]
@@ -1405,7 +1405,7 @@ namespace MaxMath
         public static bool isfinite(quadruple x)
         {
             return COMPILATION_OPTIONS.FLOAT_NO_INF
-                || abs(x).value < quadruple.SIGNALING_EXPONENT;
+                || abs(x).value < MaxMath.quadruple.SIGNALING_EXPONENT;
         }
         
         [MethodImpl(MethodImplOptions.AggressiveInlining)]
@@ -1419,7 +1419,7 @@ namespace MaxMath
         public static bool isnan(quadruple x)
         {
             return !COMPILATION_OPTIONS.FLOAT_NO_NAN
-                && (abs(x).value > quadruple.SIGNALING_EXPONENT);
+                && (abs(x).value > MaxMath.quadruple.SIGNALING_EXPONENT);
         }
 
 
@@ -1865,7 +1865,7 @@ namespace MaxMath
         [MethodImpl(MethodImplOptions.AggressiveInlining)]
         public static bool isnormal(quadruple x)
         {
-            ulong cmp = x.value.hi64 & quadruple.SIGNALING_EXPONENT.hi64;
+            ulong cmp = x.value.hi64 & MaxMath.quadruple.SIGNALING_EXPONENT.hi64;
 
             bool nonZeroExponent = cmp != 0;
             bool notNanInf;
@@ -1876,7 +1876,7 @@ namespace MaxMath
             }
             else
             {
-                notNanInf = cmp != quadruple.SIGNALING_EXPONENT.hi64;
+                notNanInf = cmp != MaxMath.quadruple.SIGNALING_EXPONENT.hi64;
             }
 
             return notNanInf & nonZeroExponent;
@@ -2144,7 +2144,7 @@ namespace MaxMath
                 return false;
             }
 
-            ulong cmp = x.value.hi64 & quadruple.SIGNALING_EXPONENT.hi64;
+            ulong cmp = x.value.hi64 & MaxMath.quadruple.SIGNALING_EXPONENT.hi64;
             bool zeroExponent = cmp == 0;
 
             bool nonZero;
@@ -2169,18 +2169,18 @@ namespace MaxMath
         [MethodImpl(MethodImplOptions.AggressiveInlining)]
         public static bool isint(quarter x, Promise notNaNinf = Promise.Nothing)
         {
-            uint EXPONENT_MASK = bitmask32((uint)quarter.EXPONENT_BITS);
-            uint FRACTION_MASK = bitmask32((uint)quarter.MANTISSA_BITS);
+            uint EXPONENT_MASK = bitmask32((uint)MaxMath.quarter.EXPONENT_BITS);
+            uint FRACTION_MASK = bitmask32((uint)MaxMath.quarter.MANTISSA_BITS);
 
             uint bits = asbyte(x);
 
-            uint exponent = (bits >> quarter.MANTISSA_BITS) & EXPONENT_MASK;
-            uint unbiasedExponent = exponent - (uint)abs(quarter.EXPONENT_BIAS);
-            uint fractionalMask = bitmask8(quarter.MANTISSA_BITS - unbiasedExponent);
+            uint exponent = (bits >> MaxMath.quarter.MANTISSA_BITS) & EXPONENT_MASK;
+            uint unbiasedExponent = exponent - (uint)abs(MaxMath.quarter.EXPONENT_BIAS);
+            uint fractionalMask = bitmask8(MaxMath.quarter.MANTISSA_BITS - unbiasedExponent);
             uint fraction = bits & FRACTION_MASK;
 
             bool unbiasedExponentNegative = (int)unbiasedExponent < 0;
-            bool unbiasedExponentGEMantissaBits = (int)unbiasedExponent >= quarter.MANTISSA_BITS;
+            bool unbiasedExponentGEMantissaBits = (int)unbiasedExponent >= MaxMath.quarter.MANTISSA_BITS;
             bool result = (unbiasedExponentNegative & ((fraction | exponent) == 0))
                         | unbiasedExponentGEMantissaBits
                         | (!unbiasedExponentNegative & !unbiasedExponentGEMantissaBits & ((fraction & fractionalMask) == 0));
@@ -2334,18 +2334,18 @@ namespace MaxMath
         [MethodImpl(MethodImplOptions.AggressiveInlining)]
         public static bool isint(half x, Promise notNaNinf = Promise.Nothing)
         {
-            uint EXPONENT_MASK = bitmask32((uint)half.EXPONENT_BITS);
-            uint FRACTION_MASK = bitmask32((uint)half.MANTISSA_BITS);
+            uint EXPONENT_MASK = bitmask32((uint)MaxMath.half.EXPONENT_BITS);
+            uint FRACTION_MASK = bitmask32((uint)MaxMath.half.MANTISSA_BITS);
 
             uint bits = asushort(x);
 
-            uint exponent = (bits >> half.MANTISSA_BITS) & EXPONENT_MASK;
-            uint unbiasedExponent = exponent - (uint)abs(half.EXPONENT_BIAS);
-            uint fractionalMask = bitmask16(half.MANTISSA_BITS - unbiasedExponent);
+            uint exponent = (bits >> MaxMath.half.MANTISSA_BITS) & EXPONENT_MASK;
+            uint unbiasedExponent = exponent - (uint)abs(MaxMath.half.EXPONENT_BIAS);
+            uint fractionalMask = bitmask16(MaxMath.half.MANTISSA_BITS - unbiasedExponent);
             uint fraction = bits & FRACTION_MASK;
 
             bool unbiasedExponentNegative = (int)unbiasedExponent < 0;
-            bool unbiasedExponentGEMantissaBits = (int)unbiasedExponent >= half.MANTISSA_BITS;
+            bool unbiasedExponentGEMantissaBits = (int)unbiasedExponent >= MaxMath.half.MANTISSA_BITS;
             bool result = (unbiasedExponentNegative & ((fraction | exponent) == 0))
                         | unbiasedExponentGEMantissaBits
                         | (!unbiasedExponentNegative & !unbiasedExponentGEMantissaBits & ((fraction & fractionalMask) == 0));
@@ -2712,18 +2712,18 @@ namespace MaxMath
         [MethodImpl(MethodImplOptions.AggressiveInlining)]
         public static bool isint(quadruple x, Promise notNaNinf = Promise.Nothing)
         {
-            ulong EXPONENT_MASK = bitmask64((ulong)quadruple.EXPONENT_BITS);
-            UInt128 FRACTION_MASK = bitmask128((ulong)quadruple.MANTISSA_BITS);
+            ulong EXPONENT_MASK = bitmask64((ulong)MaxMath.quadruple.EXPONENT_BITS);
+            UInt128 FRACTION_MASK = bitmask128((ulong)MaxMath.quadruple.MANTISSA_BITS);
 
             UInt128 bits = asuint128(x);
 
-            ulong exponent = (ulong)(bits >> quadruple.MANTISSA_BITS) & EXPONENT_MASK;
-            ulong unbiasedExponent = exponent - (ulong)abs(quadruple.EXPONENT_BIAS);
-            UInt128 fractionalMask = bitmask128(quadruple.MANTISSA_BITS - unbiasedExponent);
+            ulong exponent = (ulong)(bits >> MaxMath.quadruple.MANTISSA_BITS) & EXPONENT_MASK;
+            ulong unbiasedExponent = exponent - (ulong)abs(MaxMath.quadruple.EXPONENT_BIAS);
+            UInt128 fractionalMask = bitmask128(MaxMath.quadruple.MANTISSA_BITS - unbiasedExponent);
             UInt128 fraction = bits & FRACTION_MASK;
 
             bool unbiasedExponentNegative = (long)unbiasedExponent < 0;
-            bool unbiasedExponentGEMantissaBits = (long)unbiasedExponent >= quadruple.MANTISSA_BITS;
+            bool unbiasedExponentGEMantissaBits = (long)unbiasedExponent >= MaxMath.quadruple.MANTISSA_BITS;
             bool result = (unbiasedExponentNegative & ((fraction | exponent) == 0))
                         | unbiasedExponentGEMantissaBits
                         | (!unbiasedExponentNegative & !unbiasedExponentGEMantissaBits & ((fraction & fractionalMask) == 0));

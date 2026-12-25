@@ -2707,15 +2707,15 @@ namespace MaxMath
         [MethodImpl(MethodImplOptions.AggressiveInlining)]
         public static bool ispow2mag(quarter x, Promise promises = Promise.Nothing)
         {
-            byte MANTISSA_MASK = bitmask8(numBits: (uint)quarter.MANTISSA_BITS);
-            byte EXPONENT_MASK = bitmask8(numBits: (uint)quarter.EXPONENT_BITS, index: quarter.MANTISSA_BITS);
+            byte MANTISSA_MASK = bitmask8(numBits: (uint)MaxMath.quarter.MANTISSA_BITS);
+            byte EXPONENT_MASK = bitmask8(numBits: (uint)MaxMath.quarter.EXPONENT_BITS, index: MaxMath.quarter.MANTISSA_BITS);
 
             byte bits = asbyte(x);
             
             bool normalExponent = (bits & EXPONENT_MASK) != 0;
             normalExponent &= COMPILATION_OPTIONS.FLOAT_NO_INF 
                             ? true 
-                            : (bits & EXPONENT_MASK) < quarter.SIGNALING_EXPONENT;
+                            : (bits & EXPONENT_MASK) < MaxMath.quarter.SIGNALING_EXPONENT;
 
             bool normalPow2 = (bits & MANTISSA_MASK) == 0
                             & normalExponent;
@@ -2981,15 +2981,15 @@ namespace MaxMath
         [MethodImpl(MethodImplOptions.AggressiveInlining)]
         public static bool ispow2mag(half x, Promise promises = Promise.Nothing)
         {
-            ushort MANTISSA_MASK = bitmask16(numBits: (uint)half.MANTISSA_BITS);
-            ushort EXPONENT_MASK = bitmask16(numBits: (uint)half.EXPONENT_BITS, index: half.MANTISSA_BITS);
+            ushort MANTISSA_MASK = bitmask16(numBits: (uint)MaxMath.half.MANTISSA_BITS);
+            ushort EXPONENT_MASK = bitmask16(numBits: (uint)MaxMath.half.EXPONENT_BITS, index: MaxMath.half.MANTISSA_BITS);
 
             ushort bits = asushort(x);
             
             bool normalExponent = (bits & EXPONENT_MASK) != 0;
             normalExponent &= COMPILATION_OPTIONS.FLOAT_NO_INF 
                             ? true 
-                            : (bits & EXPONENT_MASK) < half.SIGNALING_EXPONENT;
+                            : (bits & EXPONENT_MASK) < MaxMath.half.SIGNALING_EXPONENT;
 
             bool normalPow2 = (bits & MANTISSA_MASK) == 0
                             & normalExponent;
@@ -3220,15 +3220,15 @@ namespace MaxMath
         [MethodImpl(MethodImplOptions.AggressiveInlining)]
         public static bool ispow2mag(quadruple x, Promise promises = Promise.Nothing)
         {
-            UInt128 MANTISSA_MASK = bitmask128(numBits: (ulong)quadruple.MANTISSA_BITS);
-            UInt128 EXPONENT_MASK = bitmask128(numBits: (ulong)quadruple.EXPONENT_BITS, index: quadruple.MANTISSA_BITS);
+            UInt128 MANTISSA_MASK = bitmask128(numBits: (ulong)MaxMath.quadruple.MANTISSA_BITS);
+            UInt128 EXPONENT_MASK = bitmask128(numBits: (ulong)MaxMath.quadruple.EXPONENT_BITS, index: MaxMath.quadruple.MANTISSA_BITS);
 
             UInt128 bits = asuint128(x);
             
             bool normalExponent = (bits & EXPONENT_MASK) != 0;
             normalExponent &= COMPILATION_OPTIONS.FLOAT_NO_INF 
                             ? true 
-                            : (bits & EXPONENT_MASK) < quadruple.SIGNALING_EXPONENT;
+                            : (bits & EXPONENT_MASK) < MaxMath.quadruple.SIGNALING_EXPONENT;
 
             bool normalPow2 = (bits & MANTISSA_MASK) == 0
                             & normalExponent;

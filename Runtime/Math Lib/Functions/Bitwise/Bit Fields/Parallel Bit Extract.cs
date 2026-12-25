@@ -1157,13 +1157,13 @@ namespace MaxMath
                 }
             }
                 
-            if (constexpr.IS_TRUE(mask != UInt128.MaxValue))
+            if (constexpr.IS_TRUE(mask != MaxMath.UInt128.MaxValue))
             {
                 int k = math.countbits(mask);
             
-                constexpr.ASSUME((result & (UInt128.MaxValue << k)) == 0);
+                constexpr.ASSUME((result & (MaxMath.UInt128.MaxValue << k)) == 0);
             }
-            else if (constexpr.IS_TRUE(mask == UInt128.MaxValue))
+            else if (constexpr.IS_TRUE(mask == MaxMath.UInt128.MaxValue))
             {
                 constexpr.ASSUME(result == x);
             }

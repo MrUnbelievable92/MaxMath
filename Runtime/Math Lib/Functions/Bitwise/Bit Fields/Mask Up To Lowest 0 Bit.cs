@@ -256,10 +256,10 @@ namespace MaxMath
         {
             UInt128 result = x ^ (x + 1);
             
-            constexpr.ASSUME(x != UInt128.MaxValue || result == UInt128.MaxValue);
-            constexpr.ASSUME(x == UInt128.MaxValue || result == (x ^ (x + 1)));
+            constexpr.ASSUME(x != MaxMath.UInt128.MaxValue || result == MaxMath.UInt128.MaxValue);
+            constexpr.ASSUME(x == MaxMath.UInt128.MaxValue || result == (x ^ (x + 1)));
             constexpr.ASSUME((result & (result + 1)) == 0);
-            constexpr.ASSUME(x == UInt128.MaxValue || math.countbits(result) == math.tzcnt(~x) + 1);
+            constexpr.ASSUME(x == MaxMath.UInt128.MaxValue || math.countbits(result) == math.tzcnt(~x) + 1);
 
             return result;
         }

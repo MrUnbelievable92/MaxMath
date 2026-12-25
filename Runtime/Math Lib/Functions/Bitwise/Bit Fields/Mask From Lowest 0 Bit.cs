@@ -258,7 +258,7 @@ namespace MaxMath
             UInt128 result = ~x | (x + 1);
 
             constexpr.ASSUME(result == ~math.t1mask(x));
-            constexpr.ASSUME((result ^ math.t1mask(x)) == UInt128.MaxValue);
+            constexpr.ASSUME((result ^ math.t1mask(x)) == MaxMath.UInt128.MaxValue);
             constexpr.ASSUME((result & math.t1mask(x)) == 0);
             constexpr.ASSUME(math.countbits(result) == 128 - math.tzcnt(~x));
 

@@ -78,13 +78,13 @@ namespace MaxMath
         [MethodImpl(MethodImplOptions.AggressiveInlining)]
         public static quadruple rcp(quadruple x)
         {
-            return quadruple.Reciprocal(x);
+            return MaxMath.quadruple.Reciprocal(x);
         }
         
         [MethodImpl(MethodImplOptions.AggressiveInlining)]
         internal static quadruple.ConstChecked rcp(quadruple.ConstChecked x)
         {
-            return quadruple.Reciprocal(x);
+            return MaxMath.quadruple.Reciprocal(x);
         }
 
 
@@ -229,7 +229,7 @@ namespace MaxMath
             __x.Promise.MakeFiniteNotNaN();
             __x.Promise.NonZero = true;
 
-            return guess * quadruple.fnmadd(guess, __x, 2);
+            return guess * MaxMath.quadruple.fnmadd(guess, __x, 2);
         }
     }
 }

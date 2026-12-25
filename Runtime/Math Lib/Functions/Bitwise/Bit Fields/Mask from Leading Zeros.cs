@@ -324,9 +324,9 @@ namespace MaxMath
         {
             int __lzcnt = lzcnt(x);
 
-            UInt128 result = __lzcnt == 0 ? 0 : UInt128.MaxValue << (128 - __lzcnt);
+            UInt128 result = __lzcnt == 0 ? 0 : MaxMath.UInt128.MaxValue << (128 - __lzcnt);
 
-            constexpr.ASSUME(result == (x == 0 ? UInt128.MaxValue : (UInt128)((__UInt256__)UInt128.MaxValue << (128 - math.lzcnt(x)))));
+            constexpr.ASSUME(result == (x == 0 ? MaxMath.UInt128.MaxValue : (UInt128)((__UInt256__)MaxMath.UInt128.MaxValue << (128 - math.lzcnt(x)))));
             constexpr.ASSUME((result & x) == 0);
             constexpr.ASSUME((~result & (~result + 1)) == 0);
             constexpr.ASSUME(math.countbits(result) == math.lzcnt(x));

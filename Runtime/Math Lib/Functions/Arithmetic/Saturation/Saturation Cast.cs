@@ -3318,14 +3318,14 @@ namespace MaxMath
         [MethodImpl(MethodImplOptions.AggressiveInlining)]
         public static UInt128 touint128saturated(quarter x)
         {
-            return select(select((UInt128)x, UInt128.MaxValue, x >= (float)UInt128.MaxValue), UInt128.MinValue, x <= (float)UInt128.MinValue);
+            return select(select((UInt128)x, MaxMath.UInt128.MaxValue, x >= (float)MaxMath.UInt128.MaxValue), MaxMath.UInt128.MinValue, x <= (float)MaxMath.UInt128.MinValue);
         }
 
         /// <summary>       Casts the <see cref="half"/> <paramref name="x"/> to a <see cref="UInt128"/> and returns the result, which is clamped to the interval [<see cref="UInt128.MinValue"/>, <see cref="UInt128.MaxValue"/>].    </summary>
         [MethodImpl(MethodImplOptions.AggressiveInlining)]
         public static UInt128 touint128saturated(half x)
         {
-            return select(select((UInt128)x, UInt128.MaxValue, x >= (float)UInt128.MaxValue), UInt128.MinValue, x <= (float)UInt128.MinValue);
+            return select(select((UInt128)x, MaxMath.UInt128.MaxValue, x >= (float)MaxMath.UInt128.MaxValue), MaxMath.UInt128.MinValue, x <= (float)MaxMath.UInt128.MinValue);
         }
 
         /// <summary>       Casts the <see cref="float"/> <paramref name="x"/> to a <see cref="UInt128"/> and returns the result, which is clamped to the interval [<see cref="UInt128.MinValue"/>, <see cref="UInt128.MaxValue"/>].    </summary>
@@ -3339,7 +3339,7 @@ namespace MaxMath
         [MethodImpl(MethodImplOptions.AggressiveInlining)]
         public static UInt128 touint128saturated(double x)
         {
-            return select(select((UInt128)x, UInt128.MaxValue, x >= (double)UInt128.MaxValue), UInt128.MinValue, x <= (double)UInt128.MinValue);
+            return select(select((UInt128)x, MaxMath.UInt128.MaxValue, x >= (double)MaxMath.UInt128.MaxValue), MaxMath.UInt128.MinValue, x <= (double)MaxMath.UInt128.MinValue);
         }
         #endregion
 
@@ -4616,28 +4616,28 @@ namespace MaxMath
         [MethodImpl(MethodImplOptions.AggressiveInlining)]
         public static UInt128 touint128saturated(quadruple x)
         {
-            return (UInt128)clamp(x, UInt128.MinValue, UInt128.MaxValue);
+            return (UInt128)clamp(x, MaxMath.UInt128.MinValue, MaxMath.UInt128.MaxValue);
         }
 
         /// <summary>       Casts the <see cref="quadruple"/> <paramref name="x"/> to an <see cref="Int128"/> and returns the result, which is clamped to the Int128erval [<see cref="uInt128.MinValue"/>, <see cref="uInt128.MaxValue"/>].    </summary>
         [MethodImpl(MethodImplOptions.AggressiveInlining)]
         public static Int128 toint128saturated(quadruple x)
         {
-            return (Int128)clamp(x, Int128.MinValue, Int128.MaxValue);
+            return (Int128)clamp(x, MaxMath.Int128.MinValue, MaxMath.Int128.MaxValue);
         }
 
         /// <summary>       Casts the <see cref="quadruple"/> <paramref name="x"/> to a <see cref="quarter"/> and returns the result, which is clamped to the Int128erval [<see cref="uInt128.MinValue"/>, <see cref="uInt128.MaxValue"/>].    </summary>
         [MethodImpl(MethodImplOptions.AggressiveInlining)]
         public static quarter toquartersaturated(quadruple x)
         {
-            return (quarter)clamp(x, quarter.MinValue, quarter.MaxValue);
+            return (quarter)clamp(x, MaxMath.quarter.MinValue, MaxMath.quarter.MaxValue);
         }
 
         /// <summary>       Casts the <see cref="quadruple"/> <paramref name="x"/> to a <see cref="half"/> and returns the result, which is clamped to the Int128erval [<see cref="uInt128.MinValue"/>, <see cref="uInt128.MaxValue"/>].    </summary>
         [MethodImpl(MethodImplOptions.AggressiveInlining)]
         public static half tohalfsaturated(quadruple x)
         {
-            return (half)clamp(x, half.MinValue, half.MaxValue);
+            return (half)clamp(x, MaxMath.half.MinValue, MaxMath.half.MaxValue);
         }
 
         /// <summary>       Casts the <see cref="quadruple"/> <paramref name="x"/> to a <see cref="float"/> and returns the result, which is clamped to the Int128erval [<see cref="uInt128.MinValue"/>, <see cref="uInt128.MaxValue"/>].    </summary>

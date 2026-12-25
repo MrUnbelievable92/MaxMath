@@ -340,9 +340,9 @@ Assume.l1mask(result.Byte15, a.Byte15);
         {
             int __l1cnt = l1cnt(x);
 
-            UInt128 result = __l1cnt == 0 ? 0 : UInt128.MaxValue << (128 - __l1cnt);
+            UInt128 result = __l1cnt == 0 ? 0 : MaxMath.UInt128.MaxValue << (128 - __l1cnt);
 
-            constexpr.ASSUME(result == (UInt128)((__UInt256__)UInt128.MaxValue << (128 - math.l1cnt(x))));
+            constexpr.ASSUME(result == (UInt128)((__UInt256__)MaxMath.UInt128.MaxValue << (128 - math.l1cnt(x))));
     
             int k = math.l1cnt(x);
             constexpr.ASSUME(math.countbits(result) == k);

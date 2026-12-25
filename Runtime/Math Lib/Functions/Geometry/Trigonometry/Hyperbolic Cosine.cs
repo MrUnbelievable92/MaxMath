@@ -119,7 +119,7 @@ namespace MaxMath
             {
                 t = exp(x);
 
-                return quadruple.fmadd(0.5, t, 0.5 / t);
+                return MaxMath.quadruple.fmadd(0.5, t, 0.5 / t);
             }
             if (ex <= 0x400C_62E3_0000_0000)
             {

@@ -799,7 +799,7 @@ namespace MaxMath
         [MethodImpl(MethodImplOptions.AggressiveInlining)]
         public static void mulwide(long x, long y, [NoAlias] out long lo, [NoAlias] out long hi)
         {
-            Int128 r = UInt128.imul128(x, y);
+            Int128 r = MaxMath.UInt128.imul128(x, y);
 
             lo = (long)r.lo64;
             hi = (long)r.hi64;

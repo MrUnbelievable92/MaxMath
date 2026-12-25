@@ -145,19 +145,19 @@ namespace MaxMath
                 y = 0;
             }
             z = square(x);
-            v = quadruple.fmadd(quadruple.fmadd(quadruple.fmadd(quadruple.fmadd(quadruple.fmadd(x, x, U4), z, U3), z, U2), z, U1), z, U0);
-            r = quadruple.fmadd(quadruple.fmadd(quadruple.fmadd(quadruple.fmadd(T4, z, T3), z, T2), z, T1), z, T0);
+            v = MaxMath.quadruple.fmadd(MaxMath.quadruple.fmadd(MaxMath.quadruple.fmadd(MaxMath.quadruple.fmadd(MaxMath.quadruple.fmadd(x, x, U4), z, U3), z, U2), z, U1), z, U0);
+            r = MaxMath.quadruple.fmadd(MaxMath.quadruple.fmadd(MaxMath.quadruple.fmadd(MaxMath.quadruple.fmadd(T4, z, T3), z, T2), z, T1), z, T0);
             r /= v;
 
             s = z * x;
-            r = quadruple.fmadd(quadruple.fmadd(s, r, y), z, y);
-            r = quadruple.fmadd(TH, s, r);
+            r = MaxMath.quadruple.fmadd(MaxMath.quadruple.fmadd(s, r, y), z, y);
+            r = MaxMath.quadruple.fmadd(TH, s, r);
             w = x + r;
 
             if (ix >= 0x3FFE_5942)
             {
                 v = (quadruple)iy;
-                w = quadruple.fmadd(-2, x - (square(w) / (w + v) - r), v);
+                w = MaxMath.quadruple.fmadd(-2, x - (square(w) / (w + v) - r), v);
                 
                 w.Value = new quadruple(w.Value.value.lo64, w.Value.value.hi64 ^ signx);
                 return w;
@@ -178,8 +178,8 @@ namespace MaxMath
                     v = r - (w2 - x);
                     z = -rcp(w);
                     quadruple.ConstChecked z2 = new quadruple(0, z.Value.value.hi64);
-                    s = quadruple.fmadd(z2, w2, 1);
-                    return quadruple.fmadd(quadruple.fmadd(z2, v, s), z, z2);
+                    s = MaxMath.quadruple.fmadd(z2, w2, 1);
+                    return MaxMath.quadruple.fmadd(MaxMath.quadruple.fmadd(z2, v, s), z, z2);
                 }
             }
         }

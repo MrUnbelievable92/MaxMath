@@ -1315,12 +1315,12 @@ namespace MaxMath
             constexpr.ASSUME((result & ~mask) == 0);
             constexpr.ASSUME(math.countbits(result) <= math.countbits(mask));
 
-            if (constexpr.IS_TRUE(mask != UInt128.MaxValue))
+            if (constexpr.IS_TRUE(mask != MaxMath.UInt128.MaxValue))
             {
                 UInt128 lowMask = ((UInt128)1 << math.countbits(mask)) - 1;
                 constexpr.ASSUME(math.countbits(result) == math.countbits(x & lowMask));
             }
-            else if (constexpr.IS_TRUE(mask == UInt128.MaxValue))
+            else if (constexpr.IS_TRUE(mask == MaxMath.UInt128.MaxValue))
             {
                 constexpr.ASSUME(result == x);
             }

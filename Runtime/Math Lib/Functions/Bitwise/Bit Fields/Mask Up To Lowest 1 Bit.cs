@@ -264,7 +264,7 @@ namespace MaxMath
         {
             UInt128 result = x ^ (x - 1);
             
-            constexpr.ASSUME(x != 0 || result == UInt128.MaxValue);
+            constexpr.ASSUME(x != 0 || result == MaxMath.UInt128.MaxValue);
             constexpr.ASSUME(x == 0 || result == (x ^ (x - 1)));
             constexpr.ASSUME(x == 0 || (result & (result + 1)) == 0);
             constexpr.ASSUME(x == 0 || math.countbits(result) == math.tzcnt(x) + 1);

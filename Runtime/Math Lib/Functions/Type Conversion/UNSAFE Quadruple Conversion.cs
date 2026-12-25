@@ -13,7 +13,7 @@ namespace MaxMath
         [MethodImpl(MethodImplOptions.AggressiveInlining)]
         public static quadruple toquadrupleunsafe(quarter q, Promise promise = Promise.Nothing)
         {
-            return quadruple.FromQuarter(q, promiseInRange: promise.Promises(Promise.NoOverflow), promiseAbs: promise.Promises(Promise.ZeroOrGreater));
+            return MaxMath.quadruple.FromQuarter(q, promiseInRange: promise.Promises(Promise.NoOverflow), promiseAbs: promise.Promises(Promise.ZeroOrGreater));
         }
         
         /// <summary>       Converts a <see cref="quarter"/> to its <see cref="quadruple"/> representation.
@@ -25,7 +25,7 @@ namespace MaxMath
         [MethodImpl(MethodImplOptions.AggressiveInlining)]
         public static quadruple toquadrupleunsafe(half h, Promise promise = Promise.Nothing)
         {
-            return quadruple.FromHalf(h, promiseInRange: promise.Promises(Promise.NoOverflow), promiseAbs: promise.Promises(Promise.ZeroOrGreater));
+            return MaxMath.quadruple.FromHalf(h, promiseInRange: promise.Promises(Promise.NoOverflow), promiseAbs: promise.Promises(Promise.ZeroOrGreater));
         }
         
         /// <summary>       Converts a <see cref="quarter"/> to its <see cref="quadruple"/> representation.
@@ -37,7 +37,7 @@ namespace MaxMath
         [MethodImpl(MethodImplOptions.AggressiveInlining)]
         public static quadruple toquadrupleunsafe(float f, Promise promise = Promise.Nothing)
         {
-            return quadruple.FromFloat(f, promiseInRange: promise.Promises(Promise.NoOverflow), promiseAbs: promise.Promises(Promise.ZeroOrGreater));
+            return MaxMath.quadruple.FromFloat(f, promiseInRange: promise.Promises(Promise.NoOverflow), promiseAbs: promise.Promises(Promise.ZeroOrGreater));
         }
         
         /// <summary>       Converts a <see cref="quarter"/> to its <see cref="quadruple"/> representation.
@@ -49,7 +49,7 @@ namespace MaxMath
         [MethodImpl(MethodImplOptions.AggressiveInlining)]
         public static quadruple toquadrupleunsafe(double d, Promise promise = Promise.Nothing)
         {
-            return quadruple.FromDouble(d, promiseInRange: promise.Promises(Promise.NoOverflow), promiseAbs: promise.Promises(Promise.ZeroOrGreater));
+            return MaxMath.quadruple.FromDouble(d, promiseInRange: promise.Promises(Promise.NoOverflow), promiseAbs: promise.Promises(Promise.ZeroOrGreater));
         }
     }
 }

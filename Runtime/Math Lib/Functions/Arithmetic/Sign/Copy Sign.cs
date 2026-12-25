@@ -585,13 +585,13 @@ namespace MaxMath
 
             Int128 result = new Int128(loResult, hiResult);
             
-            if (constexpr.IS_TRUE(x != Int128.MinValue))
+            if (constexpr.IS_TRUE(x != MaxMath.Int128.MinValue))
             {
                 constexpr.ASSUME(y < 0 ? result <= 0 : result >= 0);
             }
             else
             {
-                constexpr.ASSUME(y < 0 ? result <= 0 : (result >= 0 || (x == Int128.MinValue && result == Int128.MinValue)));
+                constexpr.ASSUME(y < 0 ? result <= 0 : (result >= 0 || (x == MaxMath.Int128.MinValue && result == MaxMath.Int128.MinValue)));
             }
                 
             constexpr.ASSUME(y < 0 ? result == math.nabs(x) : result == math.abs(x));
@@ -1527,7 +1527,7 @@ namespace MaxMath
             }
             else
             {
-                ySign = _y.hi64 & (toulong(quadruple.IsNotZero(y)) << 63);
+                ySign = _y.hi64 & (toulong(MaxMath.quadruple.IsNotZero(y)) << 63);
             }
 
             return asquadruple(new UInt128(xAbs.lo64, xAbs.hi64 | ySign));

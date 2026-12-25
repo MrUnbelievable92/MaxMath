@@ -103,7 +103,7 @@ namespace MaxMath
         {
             int __l1cnt = l1cnt(x);
 
-            return (__l1cnt == 128) ? 0 : x & (UInt128.MaxValue >> __l1cnt);
+            return (__l1cnt == 128) ? 0 : x & (MaxMath.UInt128.MaxValue >> __l1cnt);
         }
 
         /// <summary>       Zeros out all leading ones in <paramref name="x"/>.       </summary>
